@@ -1,0 +1,817 @@
+FreelanceHub
+ãäÕÉ ÇáÚãá ÇáÍÑ ÇáÚÑÈíÉ ÇáÃÔãá
+????????????????????????????????????????
+Software Requirements Specification  —  SRS v2.0
+æËíŞÉ ÇáãÊØáÈÇÊ ÇáÈÑãÌíÉ ÇáÔÇãáÉ
+
+
+Tech Stack:  .NET 9 RESTful API  +  Next.js 15  +  SQL Server  +  PayPal Escrow
+Architecture:  Clean Architecture  |  DDD  |  CQRS
+Real-Time:  SignalR  |  Payment Gateway: PayPal Only
+ÇáÅÕÏÇÑ: 2.0  |  ÇáÊÇÑíÎ: İÈÑÇíÑ 2026  |  ÇáãØæÑ: Amr (Full-Stack .NET 9)
+? ÊäÈíå: ÇáÃãæÇá ÊõÍÊÌÒ áÏì ÇáãäÕÉ İæÑ ÈÏÁ ÇáÚãá æÊõÍæóøá ááãÓÊŞá ÈÚÏ ÇÚÊãÇÏ ÇáÊÓáíã İŞØ
+
+
+1.  ÇáãŞÏãÉ æÇáÛÑÖ ãä ÇáæËíŞÉ
+
+1.1  ÇáÛÑÖ
+åĞå ÇáæËíŞÉ åí ÇáãÑÌÚ ÇáÔÇãá áãäÕÉ FreelanceHub — ãäÕÉ Úãá ÍÑ ÚÑÈíÉ ãÊßÇãáÉ ÊÌãÚ ÃİÖá ãÇ İí ãæŞÚóí ãÓÊŞá æäİĞáí ãÚ ÅÖÇİÇÊ ÊäÇİÓíÉ ãÓÊæÍÇÉ ãä Upwork æFiverr. ÇáæËíŞÉ ÊÛØí ÇáÈíÒäÓ áæÌíß ÇáßÇãá¡ äãÇĞÌ ÇáÈíÇäÇÊ¡ ÇáÜ APIs¡ æäÙÇã ÇáÏİÚ ÇáŞÇÆã Úáì ÇáÜ Escrow ÇáÍŞíŞí ÚÈÑ PayPal.
+
+1.2  ÇáäØÇŞ
+•äãæĞÌÇä ÃÓÇÓíÇä: ãÔÇÑíÚ ÈÇáÚÑæÖ (ãËá ãÓÊŞá) + ÎÏãÇÊ ÌÇåÒÉ (ãËá äİĞáí)
+•äÙÇã Escrow ÍŞíŞí: ÇáÃãæÇá ÊõÌãóøÏ áÏì ÇáãäÕÉ İæÑ ÈÏÁ ÇáÚãá ÚÈÑ PayPal
+•æÇÌåÉ ÚÑÈíÉ ÃÓÇÓíÉ + ÏÚã ÅäÌáíÒí
+•áæÍÉ ÅÏÇÑÉ ÔÇãáÉ + äÙÇã äÒÇÚÇÊ + ãÍİÙÉ ÏÇÎáíÉ
+•ãÑÇÍá (Milestones) áÖãÇä ÇáÊÓáíã ÇáÊÏÑíÌí
+
+?? ÇáãÑÍáÉ ÇáÃæáì áÇ ÊÔãá: ÊØÈíŞ ãæÈÇíá Native — AI Matching ãÊŞÏã — ÚãáÇÊ ãÊÚÏÏÉ ÛíÑ ÇáÏæáÇÑ æÇáÌäíå
+
+1.3  ÇáÊÚÑíİÇÊ æÇáãÕØáÍÇÊ
+ÇáãÕØáÍ	ÇáÊÚÑíİ
+Úãíá (Client)	ÕÇÍÈ ÇáãÔÑæÚ Ãæ ãÔÊÑí ÇáÎÏãÉ — íãæøá Escrow
+ãÓÊŞá (Freelancer)	ãäİĞ ÇáÚãá — íÓÊáã ÇáãÈáÛ ÈÚÏ ÇÚÊãÇÏ ÇáÊÓáíã
+ãÔÑæÚ (Project)	ØáÈ ãÎÕÕ íäÔÑå ÇáÚãíá æíŞÏøã Úáíå ÇáãÓÊŞáæä ÚÑæÖÇğ
+ÎÏãÉ (Gig)	ÚÑÖ ÌÇåÒ ËÇÈÊ ÇáÓÚÑ íäÔÑå ÇáãÓÊŞá æíÔÊÑíå ÇáÚãíá ãÈÇÔÑÉ
+Escrow	ÇÍÊÌÇÒ ÇáãÈáÛ áÏì ÇáãäÕÉ ÈÚÏ ÊÃßíÏ ÇáÏİÚ¡ æÊÍÑíÑå ÚäÏ ÇÚÊãÇÏ ÇáÊÓáíã
+Milestone	ãÑÍáÉ ÌÒÆíÉ ãä ÇáãÔÑæÚ áåÇ ãÈáÛ ãÓÊŞá İí ÇáÜ Escrow
+Connects	æÍÏÇÊ ÊõÓÊåáß ÚäÏ ÊŞÏíã ÚÑÖ — ÊÍÏø ãä ÇáÜ Spam
+Top Rated	ÔÇÑÉ ÊõãäÍ ááãÓÊŞá ÈÚÏ 10+ ãÔÇÑíÚ äÇÌÍÉ æÊŞííã ? 4.5
+Admin / Moderator	İÑíŞ ÅÏÇÑÉ ÇáãäÕÉ — íÑÇÌÚ ÇáãÍÊæì æíİÕá İí ÇáäÒÇÚÇÊ
+
+
+
+2.  ÇáÃÏæÇÑ æÇáÕáÇÍíÇÊ
+
+ÇáÏæÑ	ÇáÕáÇÍíÇÊ ÇáßÇãáÉ	ÇáŞíæÏ
+Guest
+(ÒÇÆÑ)	ÊÕİÍ ÇáãÔÇÑíÚ æÇáÎÏãÇÊ æÇáãáİÇÊ ÇáÔÎÕíÉ
+ãÔÇåÏÉ ÇáÊŞííãÇÊ ÇáÚÇãÉ
+ÇáÊÓÌíá İí ÇáãäÕÉ	áÇ íÓÊØíÚ ÇáÏİÚ Ãæ ÇáÊæÇÕá Ãæ ÇáÊŞÏíã
+Client
+(ÕÇÍÈ Úãá)	äÔÑ ãÔÇÑíÚ — ÇÎÊíÇÑ ÚÑæÖ — ÔÑÇÁ ÎÏãÇÊ
+Êãæíá Escrow ÚÈÑ PayPal
+ÇÚÊãÇÏ / ÑİÖ ÇáÊÓáíã
+İÊÍ äÒÇÚ — ÊŞííã ÇáãÓÊŞá	áÇ íÓÊØíÚ ÊÚÏíá ÇáãÈáÛ ÈÚÏ ÈÏÁ ÇáÚãá
+áÇ íÓÊØíÚ ÑİÖ ÇáÊÓáíã ÃßËÑ ãä 3 ãÑÇÊ
+Freelancer
+(ãÓÊŞá)	ÅäÔÇÁ ãáİ ÇÍÊÑÇİí — äÔÑ ÎÏãÇÊ
+ÊŞÏíã ÚÑæÖ — ÊÓáíã ÇáÃÚãÇá
+İÊÍ äÒÇÚ — ÊŞííã ÇáÚãíá
+ÓÍÈ ÇáÃÑÈÇÍ ááÜ PayPal	ÓÍÈ ÇáÃÑÈÇÍ İŞØ ÈÚÏ 7 ÃíÇã ãä ÇáÊÓáíã
+ÇáÍÏ ÇáÃÏäì ááÓÍÈ $10
+Admin
+(ãÔÑİ)	ÅÏÇÑÉ ßÇãáÉ ááãÓÊÎÏãíä æÇáãÍÊæì
+ãÑÇÌÚÉ æÅŞÑÇÑ ÇáÎÏãÇÊ æÇáãÔÇÑíÚ
+ÇáİÕá İí ÇáäÒÇÚÇÊ
+ÊŞÇÑíÑ ãÇáíÉ æÅÍÕÇÆíÉ
+ÅÏÇÑÉ ÚãæáÇÊ ÇáãäÕÉ	áÇ íÓÊØíÚ ÇáæÕæá áßáãÇÊ ÇáãÑæÑ
+ÌãíÚ ÅÌÑÇÁÇÊå ãÓÌøáÉ İí Audit Log
+Super Admin	ßá ÕáÇÍíÇÊ Admin
+ÅÏÇÑÉ ÍÓÇÈÇÊ ÇáÜ Admin
+ÊÚÏíá ÅÚÏÇÏÇÊ ÇáäÙÇã æÇáÚãæáÇÊ
+ÅÛáÇŞ ÇáãäÕÉ ãÄŞÊÇğ	2FA ÅÌÈÇÑí áÃí ÏÎæá
+
+
+
+3.  äÙÇã ÇáãÔÇÑíÚ (Project-Based — äãæĞÌ ãÓÊŞá)
+
+3.1  ÅäÔÇÁ ÇáãÔÑæÚ
+ÇáÍŞá	ÇáäæÚ	ÇáŞæÇÚÏ
+ÇáÚäæÇä	äÕ ÅÌÈÇÑí	5–120 ÍÑİ
+ÇáæÕİ	äÕ Øæíá ÅÌÈÇÑí	100–5000 ÍÑİ — Rich Text ãÏÚæã
+ÇáİÆÉ + ÇáİÆÉ ÇáİÑÚíÉ	ŞÇÆãÉ ÅÌÈÇÑíÉ	åÑãíÉ — 2 ãÓÊæì Úáì ÇáÃŞá
+ÇáãíÒÇäíÉ	äØÇŞ (ãä/Åáì) Ãæ ËÇÈÊ	ÈÇáÏæáÇÑ — ÇáÍÏ ÇáÃÏäì $5
+ÇáãåÇÑÇÊ ÇáãØáæÈÉ	Tags ãÊÚÏÏÉ	ãä 1 Åáì 15 ãåÇÑÉ
+ÇáãÏÉ ÇáãÊæŞÚÉ	ŞÇÆãÉ	ÃŞá ãä ÃÓÈæÚ / 1-2 ÃÓÈæÚ / ÔåÑ / ÃßËÑ
+ÇáãÑİŞÇÊ	ãáİÇÊ	PDF / ZIP / ÕæÑ — ÍÏ 20 MB áßá ãáİ
+äæÚ ÇáãÔÑæÚ	ŞÇÆãÉ	Fixed Price / Hourly / Milestone-Based
+ÇáÑÄíÉ	ŞÇÆãÉ	ÚÇã / ãÎİí (ÈÏÚæÉ İŞØ)
+
+3.2  ÏæÑÉ ÍíÇÉ ÇáãÔÑæÚ
+ÇáÍÇáÉ	ÇáæÕİ	ÇáÅÌÑÇÁ ÇáÊÇáí
+Draft	ãÓæÏÉ ÛíÑ ãäÔæÑÉ — íÍÑÑåÇ ÇáÚãíá İŞØ	äÔÑ Ãæ ÍĞİ
+Pending Review	ãäÔæÑ æíäÊÙÑ ãÑÇÌÚÉ ÇáÜ Admin (ãËá äİĞáí)	ŞÈæá ? Published | ÑİÖ + ÓÈÈ
+Published	ãÑÆí ááÌãíÚ — íŞÈá ÇáÚÑæÖ	ÇÎÊíÇÑ ÚÑÖ ? In Progress
+In Progress	ÚÑÖ ãŞÈæá — Escrow ããæá — ÇáÚãá ÌÇÑò	ÊÓáíã ? Under Review
+Under Review	ÊÓáíã ãÑÓá — íäÊÙÑ ŞÈæá ÇáÚãíá (48h)	ŞÈæá ? Completed | ÑİÖ ? Revision
+Revision Requested	ØáÈ ÊÚÏíá (ÍÏ ÃŞÕì 3 ãÑÇÊ)	ÊÓáíã ãÚÏøá ? Under Review
+Completed	ãßÊãá — ãÈáÛ ãÍÑóøÑ ááãÓÊŞá (äÇŞÕ ÇáÚãæáÉ)	ÊŞííã ãÊÈÇÏá
+Disputed	ÎáÇİ ãİÊæÍ — ãÈáÛ ãÌãøÏ	ŞÑÇÑ Admin ? Completed / Cancelled / Partial
+Cancelled	ãáÛì — ÇÓÊÑÏÇÏ ÍÓÈ ÇáÓíÇÓÉ	ÅÚÇÏÉ ÇáäÔÑ Ãæ ÇáÃÑÔİÉ
+Expired	ÇäÊåÊ ãåáÉ 30 íæã ÈáÇ ÚÑÖ	ÃÑÔİÉ ÊáŞÇÆíÉ
+
+3.3  ŞæÇÚÏ ÇáÚãá ÇáÃÓÇÓíÉ ááãÔÇÑíÚ
+•ÑÓæã äÔÑ ÇáãÔÑæÚ: 5% ãä ÇáãíÒÇäíÉ ÇáÏäíÇ — ÊõÎÕã ãä ÇáãÍİÙÉ (ŞÇÈáÉ ááÅáÛÇÁ İí ÎØØ ãÏİæÚÉ)
+•ÇáãÔÑæÚ íõÛáŞ ÊáŞÇÆíÇğ ÈÚÏ 30 íæãÇğ ÈÏæä ÚÑÖ ãŞÈæá
+•áÇ íãßä ÊÚÏíá ÇáãíÒÇäíÉ ÈÚÏ ŞÈæá ÇáÚÑÖ
+•Escrow íõãæóøá İæÑíÇğ ÈÚÏ ŞÈæá ÇáÚÑÖ — ÇáãÈáÛ íõÍÊÌÒ áÏì ÇáãäÕÉ ÚÈÑ PayPal
+•ãÏÉ ãÑÇÌÚÉ ÇáÊÓáíã: 48 ÓÇÚÉ — ÈÚÏåÇ íõæÇİóŞ ÊáŞÇÆíÇğ ÅĞÇ áã íõÑİÖ
+•áÇ íãßä ááÚãíá ØáÈ ÃßËÑ ãä 3 ÊÚÏíáÇÊ ÈäİÓ ÇáÓÚÑ — ÇáÒíÇÏÉ ÈÊİÇæÖ
+
+
+
+4.  äÙÇã ÇáÚÑæÖ (Bidding / Proposals)
+
+4.1  ÊŞÏíã ÇáÚÑÖ
+ÇáÍŞá	ÇáäæÚ	ÇáŞæÇÚÏ
+ÇáÓÚÑ ÇáãŞÊÑÍ	ÑŞã	áÇ íŞá Úä $5 — áÇ íõÚÏóøá ÈÚÏ ÇáŞÈæá
+ÇáãÏÉ	ÑŞã + æÍÏÉ	ÈÇáÃíÇã — íáÊÒã ÇáãÓÊŞá ÈåÇ
+ÑÓÇáÉ ÇáÊÚÑíİ	äÕ ÅÌÈÇÑí	50–1500 ÍÑİ
+ÇáãÑİŞÇÊ	ãáİÇÊ ÇÎÊíÇÑíÉ	ÃÚãÇá ãÔÇÈåÉ — ÍÏ 10 MB
+Milestones ãŞÊÑÍÉ	ÇÎÊíÇÑíÉ	áæ ÇáãÔÑæÚ íÍÊÇÌ ãÑÇÍá
+
+4.2  ŞæÇÚÏ ÇáÜ Connects
+ÇáÍÏË	ÇÓÊåáÇß Connects
+ÊŞÏíã ÚÑÖ ÚÇÏí	2 Connects
+ÊŞÏíã ÚÑÖ ããíÒ (Boosted)	5 Connects — íÙåÑ İí ÃÚáì ÇáŞÇÆãÉ
+ÑÕíÏ ãÌÇäí ÔåÑí (ÎØÉ ãÌÇäíÉ)	10 Connects / ÔåÑ
+ÔÑÇÁ Connects ÅÖÇİíÉ	$0.15 / Connect
+ÇÓÊÑÏÇÏ Connects	ÅĞÇ ÑİÖ ÇáÚãíá ÇáÚÑÖ ÎáÇá 24h
+
+4.3  Counter Offer æÇáÊİÇæÖ
+•ÇáÚãíá íãßäå ÊŞÏíã Counter Offer ÈÓÚÑ/ãÏÉ ãÎÊáİÉ
+•ÇáãÓÊŞá íŞÈá / íÑİÖ / íŞÊÑÍ ãŞÇÈá-ãŞÇÈá (ÍÊì 3 ÌæáÇÊ)
+•ÇáÊİÇæÖ íÊã ÏÇÎá äÙÇã ÇáÑÓÇÆá ÇáÏÇÎáíÉ
+•ÚäÏ ÇáÇÊİÇŞ íÊã ÊæŞíÚ ÇáÚŞÏ ÇáÅáßÊÑæäí æÊãæíá Escrow
+
+
+
+5.  ÇáÎÏãÇÊ ÇáÌÇåÒÉ (Gig Marketplace — äãæĞÌ äİĞáí)
+
+5.1  ÅäÔÇÁ ÇáÎÏãÉ
+ÇáÍŞá	ÇáŞæÇÚÏ
+ÇáÚäæÇä	15–80 ÍÑİ — æÇÖÍ æãÍÏÏ
+ÇáæÕİ ÇáÊİÕíáí	100–3000 ÍÑİ — ãÚ Rich Text
+ÇáİÆÉ æÇáÊÎÕÕ	ÅÌÈÇÑí — åÑãí
+ÕæÑ / İíÏíæ ÇáÎÏãÉ	ÍÏ 5 ÕæÑ + İíÏíæ 30 ËÇäíÉ ßÜ Preview
+ÇáÈÇŞÇÊ (3 ãÓÊæíÇÊ)	ÃÓÇÓí / ãÊæÓØ / ãÊŞÏã — áßá ÈÇŞÉ ÓÚÑ æãÏÉ ÊÓáíã
+ÇáÅÖÇİÇÊ (Add-ons)	ÇÎÊíÇÑíÉ — ÓÚÑ ãäİÕá áßá ÅÖÇİÉ
+ÇáÃÓÆáÉ ÇáÔÇÆÚÉ FAQs	ÍÏ 10 ÃÓÆáÉ
+ãÊØáÈÇÊ ãä ÇáÚãíá	ãÇ íÍÊÇÌå ÇáãÓÊŞá áÈÏÁ ÇáÚãá
+ÇáßáãÇÊ ÇáãİÊÇÍíÉ Tags	ÍÏ 5 ßáãÇÊ
+
+5.2  ÏæÑÉ ÍíÇÉ ÇáÎÏãÉ
+ÇáÍÇáÉ	ÇáæÕİ
+Draft	ãÓæÏÉ — áã ÊõÑÇÌÚ ÈÚÏ
+Under Review	ŞíÏ ÇáãÑÇÌÚÉ ãä Admin (íÓÊÛÑŞ 24h ßÍÏ ÃŞÕì)
+Active	ãäÔæÑÉ æÊŞÈá ØáÈÇÊ ÇáÔÑÇÁ
+Paused	ãæŞæİÉ ãÄŞÊÇğ ãä ÇáãÓÊŞá
+Rejected	ãÑİæÖÉ ãÚ ÓÈÈ — íãßä ÇáÊÚÏíá æÅÚÇÏÉ ÇáÅÑÓÇá
+Suspended	ãÍÙæÑÉ ãä Admin ÈÓÈÈ ÇäÊåÇß
+
+5.3  ÊÏİŞ ÇáÔÑÇÁ ÇáãÈÇÔÑ
+•ÇáÚãíá íÎÊÇÑ ÇáÈÇŞÉ æÇáÅÖÇİÇÊ ? íÑÇÌÚ ÇáãáÎÕ æÇáÓÚÑ
+•íÏİÚ ÚÈÑ PayPal ? ÇáãÈáÛ íõÍÊÌÒ İí Escrow áÏì ÇáãäÕÉ
+•ÇáäÙÇã íõÑÓá ááÚãíá ÇÓÊãÇÑÉ ãÊØáÈÇÊ ÇáÈÏÁ
+•ÇáãÓÊŞá íÓÊáã ÇáØáÈ æíäÈÏÃ ÇáÚãá
+•ÇáÊÓáíã ÎáÇá ÇáãÏÉ ÇáãÍÏÏÉ İí ÇáÈÇŞÉ
+•ÇáÚãíá íŞÈá Ãæ íØáÈ ÊÚÏíá (ÍÏ ÃŞÕì 3 ÊÚÏíáÇÊ ãÌÇäíÉ)
+•ÚäÏ ÇáŞÈæá: ÇáãÈáÛ ãÍÑóøÑ ááãÓÊŞá äÇŞÕ ÚãæáÉ ÇáãäÕÉ
+•ÊŞííã ãÊÈÇÏá ÅÌÈÇÑí áÅÛáÇŞ ÇáØáÈ
+
+
+
+6.  äÙÇã Escrow æÇáÏİÚ (PayPal İŞØ)
+
+?  ÇáãÈÏÃ ÇáÃÓÇÓí: ÇáÃãæÇá ÊÈŞì ÚäÏ ÇáãäÕÉ ØæÇá İÊÑÉ ÇáÚãá — áÇ ÇáÚãíá æáÇ ÇáãÓÊŞá íÕá ÅáíåÇ ÍÊì íõÍÓã ÇáÃãÑ
+
+6.1  ÊÏİŞ Escrow ÇáßÇãá
+ÇáÎØæÉ	ÇáÅÌÑÇÁ	ÇáÌåÉ	ÇáÍÇáÉ ÇáãÇáíÉ
+1. ÇáÏİÚ	ÇáÚãíá íÏİÚ ÚÈÑ PayPal API (Capture ÈÚÏ ãæÇİŞÉ)	Client	ÇáãÈáÛ İí PayPal Escrow Account ááãäÕÉ
+2. ÇáÊÌãíÏ	ÇáãäÕÉ ÊÓÌøá ÇáãÈáÛ ßÜ Held — áÇ íãßä áÃÍÏ ÇáæÕæá Åáíå	ÇáäÙÇã	Escrow Status = Held
+3. ÇáÈÏÁ	ÇáãÓÊŞá íÑì ÇáØáÈ æíÈÏÃ ÇáÚãá	Freelancer	áÇ ÊÛííÑ ãÇáí
+4. ÇáÊÓáíã	ÇáãÓÊŞá íÑİÚ ÇáÊÓáíã æíÚáøã ÇáØáÈ Delivered	Freelancer	Escrow Status = Pending Release
+5Ã. ÇáŞÈæá	ÇáÚãíá íæÇİŞ ? ÇáãäÕÉ ÊÑÓá ÇáãÈáÛ äÇŞÕ ÇáÚãæáÉ áÜ PayPal ÇáãÓÊŞá	Client + System	Released to Freelancer
+5È. ÇáÊÚÏíá	ÇáÚãíá íØáÈ ÊÚÏíá ? íÚæÏ ááÎØæÉ 4 (ÍÏ 3 ãÑÇÊ)	Client	Escrow Status = Held
+5Ì. ÇáäÒÇÚ	İÊÍ äÒÇÚ ? ãÈáÛ ãÌãøÏ ÍÊì ŞÑÇÑ Admin	Client / Freelancer	Escrow Status = Disputed
+6. ÇáŞÈæá ÇáÊáŞÇÆí	ÅĞÇ áã íÊÕÑİ ÇáÚãíá 48h ÈÚÏ ÇáÊÓáíã ? ŞÈæá ÊáŞÇÆí	ÇáäÙÇã	Auto-Released
+7. ÇáÓÍÈ	ÇáãÓÊŞá íØáÈ ÓÍÈ ÃÑÈÇÍå áÜ PayPal ÈÚÏ 7 ÃíÇã	Freelancer	Transferred to Freelancer PayPal
+
+6.2  äãæĞÌ ÇáÚãæáÇÊ
+äæÚ ÇáãÚÇãáÉ	ÇáÚãæáÉ	ãä íÏİÚåÇ	ãáÇÍÙÉ
+ãÔÑæÚ ÚÇÏí	10%	ÊõÎÕã ãä ãÈáÛ ÇáãÓÊŞá	Úáì ÅÌãÇáí ÇáãÔÑæÚ
+ÎÏãÉ ÌÇåÒÉ (Gig)	15%	ÊõÎÕã ãä ãÈáÛ ÇáãÓÊŞá	Úáì ßá ØáÈ
+ÑÓæã äÔÑ ãÔÑæÚ	5% ãä ÇáãíÒÇäíÉ ÇáÏäíÇ	ãä ÇáÚãíá	ŞÇÈáÉ ááÅáÛÇÁ İí ÇáÎØØ ÇáãÏİæÚÉ
+ÓÍÈ ÇáÃÑÈÇÍ	$0.50 ËÇÈÊÉ + 1%	ãä ÇáãÓÊŞá	íÊÖãä ÑÓæã PayPal
+Connects ÅÖÇİíÉ	$0.15 / Connect	ãä ÇáãÓÊŞá	ÇÎÊíÇÑí
+ÇÔÊÑÇß Pro	$15/ÔåÑ (ãÓÊŞá) | $10/ÔåÑ (Úãíá)	ãä ÇáãÔÊÑß	ÑÇÌÚ ÇáŞÓã 10
+
+6.3  ÇÓÊÑÏÇÏ ÇáÃãæÇá (Refund Policy)
+ÇáÍÇáÉ	ŞÑÇÑ ÇáÇÓÊÑÏÇÏ	ÇáãÏÉ
+ÇáãÓÊŞá áã íÈÏÃ ÎáÇá 24h	ÇÓÊÑÏÇÏ ßÇãá ááÚãíá	İæÑí
+ÇáÚãíá íáÛí ŞÈá ÇáÈÏÁ	ÇÓÊÑÏÇÏ ßÇãá äÇŞÕ 3% ÑÓæã ãÚÇáÌÉ PayPal	1-3 ÃíÇã Úãá
+ÇáÚãíá íáÛí ÈÚÏ ÇáÈÏÁ	ÇÓÊÑÏÇÏ ÌÒÆí ÍÓÈ äÓÈÉ ÇáÅäÌÇÒ (íÍÏÏå Admin)	3-5 ÃíÇã Úãá
+äÒÇÚ áÕÇáÍ ÇáÚãíá	ÇÓÊÑÏÇÏ ßÇãá Ãæ ÌÒÆí ÍÓÈ ŞÑÇÑ Admin	3-7 ÃíÇã Úãá
+äÒÇÚ áÕÇáÍ ÇáãÓÊŞá	ÇáãÈáÛ íõÍÑóøÑ ááãÓÊŞá	1-2 íæã Úãá
+ÇáãÓÊŞá áã íÓáøã İí ÇáæŞÊ	ÊÍĞíÑ ÃæáÇğ — ÇÓÊÑÏÇÏ ÚäÏ ÇáÊßÑÇÑ	ÈÚÏ ŞÑÇÑ Admin
+
+
+
+7.  ÇáÚŞÏ ÇáÅáßÊÑæäí (Digital Contract)
+
+ÈãÌÑÏ ŞÈæá ÇáÚÑÖ Ãæ ÔÑÇÁ ÇáÎÏãÉ¡ íõäÔÆ ÇáäÙÇã ÊáŞÇÆíÇğ ÚŞÏÇğ ÅáßÊÑæäíÇğ íÍÊæí:
+
+ÈäÏ ÇáÚŞÏ	ÇáÊİÇÕíá
+ÃØÑÇİ ÇáÚŞÏ	ÇÓã ÇáÚãíá + ÇÓã ÇáãÓÊŞá + ID ÇáãäÕÉ
+æÕİ ÇáÚãá	ÚäæÇä ÇáãÔÑæÚ / ÇáÎÏãÉ + ÇáæÕİ ÇáßÇãá
+ÇáãÈáÛ ÇáÅÌãÇáí	ÇáÓÚÑ ÇáãÊİŞ Úáíå + ÊİÇÕíá ÇáÈÇŞÉ / ÇáÅÖÇİÇÊ
+ÇáãÑÇÍá (Åä æÌÏÊ)	ÌÏæá ÇáãÑÇÍá ÈÇáãÈÇáÛ æÇáãæÇÚíÏ
+ãÏÉ ÇáÊÓáíã	ÇáÊÇÑíÎ ÇáãÊæŞÚ ááÊÓáíã ÇáäåÇÆí
+ÓíÇÓÉ ÇáÊÚÏíáÇÊ	ÚÏÏ ÇáÊÚÏíáÇÊ ÇáãÌÇäíÉ ÇáãÊİŞ ÚáíåÇ
+ÓíÇÓÉ ÇáÅáÛÇÁ	ÔÑæØ ÇáÇÓÊÑÏÇÏ ÍÓÈ ÇáãÑÍáÉ
+ÍŞæŞ ÇáãáßíÉ ÇáİßÑíÉ	ÊäÊŞá ááÚãíá ßÇãáÇğ ÈÚÏ ÇáÏİÚ ÇáäåÇÆí
+ÇáÊæŞíÚ	ÊæŞíÚ ÑŞãí ãä ÇáØÑİíä (ŞÈæá ÈÒÑ 'ÃæÇİŞ' + timestamp)
+?? ÇáÚŞÏ ãÎÒøä æãÄÑÔİ — íãßä ÑİÚå İí ÍÇáÉ ÇáäÒÇÚÇÊ ÇáŞÇäæäíÉ
+
+
+
+8.  äÙÇã ÇáãÍÇÏËÉ ÇáÏÇÎáíÉ (Chat System)
+
+8.1  ÇáãÒÇíÇ
+ÇáãíÒÉ	ÇáÊİÇÕíá
+Real-Time Chat	SignalR WebSocket — ÇÓÊÌÇÈÉ İæÑíÉ
+ÃäæÇÚ ÇáÑÓÇÆá	äÕ — ÕæÑÉ — PDF — ãáİ ZIP — ÑÓÇáÉ ÕæÊíÉ
+Video / Voice Call	WebRTC ãÏãÌ — áÇ íÍÊÇÌ ÎÇÑÌí
+ÑÏæÏ ÇáİÚá (Reactions)	Emoji reactions Úáì ÇáÑÓÇÆá
+ÇáÑÏ Úáì ÑÓÇáÉ	Quote reply
+ÍÇáÉ ÇáÑÓÇáÉ	ãõÑÓóá ? — ãõÓÊáóã ?? — ãŞÑæÁ ?? (ÃÒÑŞ)
+ÍĞİ ÇáÑÓÇáÉ	ÎáÇá 5 ÏŞÇÆŞ ãä ÇáÅÑÓÇá
+ÃÑÔİÉ ÇáãÍÇÏËÉ	ÌÒÁ ãä ÓÌá ÇáãÔÑæÚ — ãÍİæÙ 3 ÓäæÇÊ
+ÊÕİíÉ ÇáãÍÊæì	AI Filter íãäÚ ÊÈÇÏá ÃÑŞÇã ÇáåÇÊİ / ÇáÅíãíá / æÇÊÓÇÈ
+ãÍÇÏËÉ ãÊÚÏÏÉ	Úãíá íÓÊØíÚ ÇáÊæÇÕá ãÚ ÚÏÉ ãÓÊŞáíä ŞÈá ÇáÇÎÊíÇÑ
+
+8.2  ŞæÇÚÏ ÇáãÍÇÏËÉ
+•ÇáãÍÇÏËÉ ãÊÇÍÉ İŞØ ÈÚÏ ÊŞÏíã ÇáÚÑÖ — áÇ ŞÈáå
+•áÇ íãßä ÊÈÇÏá ãÚáæãÇÊ ÊæÇÕá ÎÇÑÌíÉ (ÍãÇíÉ ÇáãäÕÉ ãä ÇáÊÍÇíá)
+•ÇáãÍÇÏËÉ ÊõÄÑÔİ ÊáŞÇÆíÇğ ÈÚÏ ÇäÊåÇÁ ÇáãÔÑæÚ
+•ÇáÅÈáÇÛ Úä ÑÓÇÆá ãÓíÆÉ ãÏÚæã
+
+
+
+9.  äÙÇã ÇáÊŞííãÇÊ æÇáãÑÇÌÚÇÊ
+
+9.1  ÊŞííã ÇáãÓÊŞá ãä ÇáÚãíá
+ÇáãÚíÇÑ	ÇáæÕİ
+ÌæÏÉ ÇáÚãá	1-5 äÌæã
+ÇáÇáÊÒÇã ÈÇáãæÇÚíÏ	1-5 äÌæã
+ÇáÊæÇÕá æÇáÊÌÇæÈ	1-5 äÌæã
+ŞíãÉ ãŞÇÈá ÇáÓÚÑ	1-5 äÌæã
+ÇáÊŞííã ÇáÅÌãÇáí	ãÊæÓØ ãÑÌøÍ — íÙåÑ İí Çáãáİ ÇáÔÎÕí
+ÇáÊÚáíŞ ÇáãßÊæÈ	äÕ ÇÎÊíÇÑí — 20-500 ÍÑİ
+
+9.2  ÊŞííã ÇáÚãíá ãä ÇáãÓÊŞá
+ÇáãÚíÇÑ	ÇáæÕİ
+æÖæÍ ÇáãÊØáÈÇÊ	1-5 äÌæã
+ÓÑÚÉ ÇáÑÏ æÇáÊÌÇæÈ	1-5 äÌæã
+ÇáÇáÊÒÇã ÈÔÑæØ ÇáÏİÚ	1-5 äÌæã
+ÇáÊÚáíŞ ÇáãßÊæÈ	äÕ ÇÎÊíÇÑí
+
+9.3  ŞæÇÚÏ ÇáÊŞííã
+•Double-Blind: ÇáÊŞííãÇä ãÎİíøÇä ÍÊì íßãáåãÇ ÇáØÑİÇä Ãæ ÊäÊåí ãåáÉ 14 íæãÇğ
+•ÇáÊŞííã ãÑÊÈØ ÈãÔÑæÚ ãäÌÒ — áÇ íãßä ÊŞííã ãÔÑæÚ ãáÛí
+•áÇ íãßä ÊÚÏíá ÇáÊŞííã ÈÚÏ ÇáÅÑÓÇá
+•ÇáÑÏ Úáì ÇáÊŞííã ãÓãæÍ Èå ãÑÉ æÇÍÏÉ
+•ÇáÅÈáÇÛ Úä ÊŞííã ãÒæøÑ: íõÑÇÌÚå Admin
+•ÊŞííãÇÊ ÇáãÓÊŞá ÊÄËÑ Úáì ÊÑÊíÈå İí äÊÇÆÌ ÇáÈÍË
+
+
+
+10.  Çáãáİ ÇáÔÎÕí æäÙÇã ÇáãÓÊæíÇÊ
+
+10.1  ãáİ ÇáãÓÊŞá
+ÇáÚäÕÑ	ÇáÊİÇÕíá
+ÇáãÚáæãÇÊ ÇáÃÓÇÓíÉ	ÇáÇÓã — ÇáÕæÑÉ — ÇáÏæáÉ — ÇááÛÇÊ — ÇáÚäæÇä Çáãåäí
+ãáÎÕ ÇÍÊÑÇİí	äÕ ÍÑ — ÍÏ 1000 ÍÑİ
+ÇáãåÇÑÇÊ	ÍÏ 15 ãåÇÑÉ ãÚ ãÓÊæì (ãÈÊÏÆ/ãÊæÓØ/ÎÈíÑ)
+ãÚÑÖ ÇáÃÚãÇá	ÕæÑ / ÑæÇÈØ / PDFs — ÍÏ 20 ŞØÚÉ
+ÇáÎÈÑÇÊ ÇáæÙíİíÉ	ÊÇÑíÎ + ãÓãì + ÇáÔÑßÉ
+ÇáÔåÇÏÇÊ	ãáİ PDF + ÇÓã ÇáãÄÓÓÉ + ÊÇÑíÎ
+áíäß ÔÎÕí	freelancehub.com/u/username
+ÇáÅÍÕÇÁÇÊ ÇáÚÇãÉ	ãÚÏá ÇáÅäÌÇÒ — ÚÏÏ ÇáãÔÇÑíÚ — ãÊæÓØ ÇáÊŞííã — æŞÊ ÇáÇÓÊÌÇÈÉ
+
+10.2  äÙÇã ãÓÊæíÇÊ ÇáãÓÊŞá
+ÇáãÓÊæì	ÇáÔÑØ	ÇáãÒÇíÇ
+ãÈÊÏÆ (New)	ÍÓÇÈ ÌÏíÏ ÈÏæä ãÔÇÑíÚ	æÕæá ßÇãá ááãíÒÇÊ — ÈÏæä ãÒÇíÇ ÅÖÇİíÉ
+ãÓÊŞá äÔØ (Active)	3+ ãÔÇÑíÚ ãäÌÒÉ + ÊŞííã ? 4.0	ÙåæÑ ÃİÖá İí ÇáÈÍË — ÑãÒ äÔØ
+ãÍÊÑİ (Pro)	10+ ãÔÇÑíÚ + ÊŞííã ? 4.3 + ÚÏã æÌæÏ ãÎÇáİÇÊ	ÔÇÑÉ Pro — ÃæáæíÉ İí äÊÇÆÌ ÇáÈÍË — ÚãæáÉ 8%
+Top Rated	20+ ãÔÇÑíÚ + ÊŞííã ? 4.7 + 90%+ ãÚÏá ÅäÌÇÒ	ÔÇÑÉ Top Rated — ÏÚã ãÎÕÕ — ÚãæáÉ 5%
+
+10.3  ÇáÊÍŞŞ ãä ÇáåæíÉ (Verification)
+•ÑİÚ ÈØÇŞÉ åæíÉ / ÌæÇÒ ÓİÑ + ÕæÑÉ Selfie
+•ÇáÊÍŞŞ íÊã ÈãÑÇÌÚÉ ÈÔÑíÉ ãä Admin (ÍÏ 24h)
+•ÇáÍÓÇÈÇÊ ÇáãÊÍŞŞ ãäåÇ ÊÍÕá Úáì ÔÇÑÉ ? ãæËøŞ
+•ÑÈØ LinkedIn / GitHub ÇÎÊíÇÑí áÒíÇÏÉ ÇáãÕÏÇŞíÉ
+•ÇÎÊÈÇÑÇÊ ãåÇÑÇÊ ÇÎÊíÇÑíÉ ãä ãßÊÈÉ FreelanceHub
+
+
+
+11.  ÎØØ ÇáÇÔÊÑÇß (Subscription Plans)
+
+ÇáÎØÉ	ÇáÓÚÑ	ááãÓÊŞá	ááÚãíá	ÇáÚãæáÉ
+ãÌÇäí	$0	10 Connects/ÔåÑ — ÎÏãÉ æÇÍÏÉ äÔØÉ	3 ãÔÇÑíÚ/ÔåÑ — ÑÓæã äÔÑ 5%	10% ãÔÇÑíÚ | 15% ÎÏãÇÊ
+Basic	$9/ÔåÑ	25 Connects — 5 ÎÏãÇÊ äÔØÉ — ÙåæÑ ãÚÒøÒ	5 ãÔÇÑíÚ — ÈÏæä ÑÓæã äÔÑ	8% ãÔÇÑíÚ | 12% ÎÏãÇÊ
+Pro	$19/ÔåÑ	60 Connects — ÎÏãÇÊ ÛíÑ ãÍÏæÏÉ — ÔÇÑÉ Pro — ÃæáæíÉ ÈÍË	15 ãÔÑæÚ — ÏÚã ÃÓÑÚ	5% ãÔÇÑíÚ | 10% ÎÏãÇÊ
+Business	$39/ÔåÑ	ßá ãÒÇíÇ Pro + ãÏíÑ ÍÓÇÈ ãÎÕÕ	ãÔÇÑíÚ ÛíÑ ãÍÏæÏÉ — API æÕæá — ÊŞÇÑíÑ ãÊŞÏãÉ	5% ãæÍøÏ
+?? ÇáÃÓÚÇÑ ŞÇÈáÉ ááãÑÇÌÚÉ — íõÓÊÍÓä ÏÑÇÓÉ ÇáÓæŞ ÇáÚÑÈí ŞÈá ÇáÅØáÇŞ
+
+
+
+12.  äÙÇã ÇáäÒÇÚÇÊ (Dispute Resolution)
+
+12.1  ÊÏİŞ ÇáäÒÇÚ
+ÇáÎØæÉ	ÇáæÕİ	ÇáãÏÉ
+1. İÊÍ ÇáäÒÇÚ	Ãí ØÑİ íİÊÍ äÒÇÚÇğ ãÚ æÕİ + ÃÏáÉ (ÕæÑ/ÑÓÇÆá)	İæÑí — íÌãøÏ ÇáÜ Escrow
+2. ÅÔÚÇÑ ÇáØÑİ ÇáÂÎÑ	íÕá ÅÔÚÇÑ ááØÑİ ÇáÂÎÑ áíŞÏøã ÑæÇíÊå æÃÏáÊå	48 ÓÇÚÉ ááÑÏ
+3. ÇáãÑÇÌÚÉ ÇáÅÏÇÑíÉ	Admin íÑÇÌÚ ßá ÇáÃÏáÉ æÇáãÍÇÏËÇÊ æÊÇÑíÎ ÇáãÔÑæÚ	3-5 ÃíÇã Úãá
+4. ÌáÓÉ æÓÇØÉ (ÇÎÊíÇÑí)	Video/Chat session Èíä ÇáØÑİíä ÈÍÖæÑ Admin	ÅĞÇ ÑÃì Admin ÃäåÇ ãİíÏÉ
+5. ÇáŞÑÇÑ ÇáäåÇÆí	Admin íÕÏÑ ŞÑÇÑÇğ: ÇÓÊÑÏÇÏ ßÇãá / ÌÒÆí / ÊÍÑíÑ ááãÓÊŞá	ãáÒã ááØÑİíä
+6. ÇáÊäİíĞ	ÇáäÙÇã íäİøĞ ÇáŞÑÇÑ ÇáãÇáí ÊáŞÇÆíÇğ	ÎáÇá 24h ãä ÇáŞÑÇÑ
+
+12.2  ÃÓÈÇÈ ÇáäÒÇÚ ÇáÔÇÆÚÉ
+•ÇáÚãá áÇ íØÇÈŞ ÇáæÕİ ÇáÃÕáí
+•ÇáãÓÊŞá áã íÓáøã İí ÇáæŞÊ ÇáãÍÏÏ
+•ÇáÊÓáíã ÛíÑ ãßÊãá
+•ÇáÚãíá íãÇØá İí ÇáãÑÇÌÚÉ Ãæ íÑİÖ ÈÏæä ÓÈÈ
+•ãÔßáÉ İí ÌæÏÉ ÇáÚãá ÇáãÓáøã
+
+12.3  ÂáíÇÊ ÇáÍãÇíÉ ãä ÇáÊÍÇíá
+•áÇ íãßä ÇáÏİÚ ÎÇÑÌ ÇáãäÕÉ ááÃÚãÇá ÇáãäÔæÑÉ İíåÇ
+•ßá ÇáãÍÇÏËÇÊ ãÄÑÔİÉ æãÊÇÍÉ áÜ Admin İí ÇáäÒÇÚÇÊ
+•ÇáÚãíá áÇ íÍÕá Úáì ÇáãáİÇÊ ÇáäåÇÆíÉ ŞÈá ÅÊãÇã ÇáÏİÚ
+•ÇáãäÕÉ ÊÍÊİÙ ÈÕáÇÍíÉ ÊÚáíŞ ÇáÍÓÇÈÇÊ ÚäÏ ÇáÇÔÊÈÇå ÈÇáÊÍÇíá
+
+
+
+13.  äÙÇã ÇáÅÔÚÇÑÇÊ
+
+ÇáÍÏË	ÇáŞäÇÉ	ÇáÌåÉ ÇáãõÓÊáöãÉ
+ÚÑÖ ÌÏíÏ Úáì ãÔÑæÚ	In-App + Email	Client
+ŞÈæá ÇáÚÑÖ	In-App + Email + SMS	Freelancer
+Êãæíá Escrow	In-App + Email	Freelancer
+ÊÓáíã ÇáØáÈ	In-App + Email	Client
+ØáÈ ÊÚÏíá	In-App + Email	Freelancer
+ŞÈæá ÇáÊÓáíã æÊÍÑíÑ ÇáÃãæÇá	In-App + Email + SMS	Freelancer
+ØáÈ ÓÍÈ ÇáÃÑÈÇÍ	In-App + Email	Freelancer
+İÊÍ äÒÇÚ	In-App + Email + SMS	ßáÇ ÇáØÑİíä + Admin
+ŞÑÇÑ ÇáäÒÇÚ	In-App + Email	ßáÇ ÇáØÑİíä
+ÑÓÇáÉ ÌÏíÏÉ İí ÇáÔÇÊ	In-App + Push	ÇáãõÓÊáöã
+ĞßÑì ÇäÊåÇÁ ãåáÉ ÇáãÔÑæÚ (48h ŞÈá)	In-App + Email	Freelancer
+ŞÈæá ÊáŞÇÆí ááÊÓáíã (48h)	In-App + Email	ßáÇ ÇáØÑİíä
+ÊŞííã ÌÏíÏ æÕáß	In-App + Email	ÇáãõŞíóøã
+?? ŞÇÈáíÉ ÊÎÕíÕ ÇáÅÔÚÇÑÇÊ: ßá ãÓÊÎÏã íÎÊÇÑ ãÇ íÕáå æÚÈÑ Ãí ŞäÇÉ ãä ÇáÅÚÏÇÏÇÊ
+
+
+
+14.  áæÍÉ ÇáÅÏÇÑÉ (Admin Panel)
+
+14.1  ÇáæÍÏÇÊ ÇáÑÆíÓíÉ
+ÇáæÍÏÉ	ÇáæÙÇÆİ
+ÅÏÇÑÉ ÇáãÓÊÎÏãíä	ÚÑÖ / ÊÚÏíá / ÊÚáíŞ / ÍĞİ ÇáÍÓÇÈÇÊ — ÅÖÇİÉ ãáÇÍÙÇÊ — Audit Log
+ãÑÇÌÚÉ ÇáãÍÊæì	ŞÇÆãÉ ÇäÊÙÇÑ ãÑÇÌÚÉ ÇáãÔÇÑíÚ æÇáÎÏãÇÊ ÇáÌÏíÏÉ — ŞÈæá / ÑİÖ ãÚ ÓÈÈ
+ÅÏÇÑÉ ÇáäÒÇÚÇÊ	ÚÑÖ ßá ÇáäÒÇÚÇÊ — ÇáÃÏáÉ — ÇáãÍÇÏËÇÊ — ÅÕÏÇÑ ÇáŞÑÇÑ
+ÇáÊŞÇÑíÑ ÇáãÇáíÉ	ÅíÑÇÏÇÊ íæãíÉ/ÔåÑíÉ — ÇáÚãæáÇÊ ÇáãÍÕøáÉ — ãÚÇãáÇÊ PayPal
+ÅÍÕÇÁÇÊ ÇáãäÕÉ	ÃßËÑ ÇáİÆÇÊ ØáÈÇğ — ãÚÏá ÇáÅäÌÇÒ — äãæ ÇáãÓÊÎÏãíä — ãÊæÓØ ŞíãÉ ÇáØáÈ
+ÅÏÇÑÉ ÇáİÆÇÊ	ÅÖÇİÉ / ÊÚÏíá / ÅÎİÇÁ ÇáİÆÇÊ æÇáİÆÇÊ ÇáİÑÚíÉ
+ÅÏÇÑÉ ÇáÚãæáÇÊ	ÊÚÏíá äÓÈ ÇáÚãæáÉ áßá äæÚ — ŞæÇÚÏ ÎÇÕÉ ááÎØØ ÇáãÏİæÚÉ
+äÙÇã ÇáÅÔÚÇÑÇÊ	ÅÑÓÇá ÅÔÚÇÑÇÊ ÌãÇÚíÉ — ÅÚáÇäÇÊ ááãÓÊÎÏãíä
+Audit Log	ÓÌá ßÇãá áßá ÅÌÑÇÁÇÊ ÇáÜ Admin — ãä İÚá ãÇĞÇ æãÊì
+
+
+
+15.  äãÇĞÌ ÇáÈíÇäÇÊ ÇáÑÆíÓíÉ (Data Models)
+
+Entity	ÇáÍŞæá ÇáÑÆíÓíÉ	ÇáÚáÇŞÇÊ
+Users	Id, Email, PasswordHash, Role, PhoneNumber, IsVerified, CreatedAt, LastActiveAt	1:1 FreelancerProfile, 1:1 ClientProfile, 1:1 Wallet
+FreelancerProfiles	UserId, Title, Bio, Skills[], HourlyRate, Level, AvgRating, CompletionRate, ResponseTime	1:N PortfolioItems, 1:N GigServices, 1:N Proposals
+ClientProfiles	UserId, CompanyName, Website, PostedProjectsCount, AvgRating	1:N Projects
+Projects	Id, ClientId, Title, Description, CategoryId, BudgetMin, BudgetMax, Type, Status, DeadlineAt, ClosedAt, PostingFeeAmount, PostingFeeStatus — §3.3+§6.2	1:N Proposals, 1:N Milestones, 1:N Attachments
+Proposals	Id, ProjectId, FreelancerId, Price, Duration, CoverLetter, Status, BoostUsed, CreatedAt	N:1 Project, N:1 User, 1:1 Contract
+GigServices	Id, FreelancerId, Title, Description, CategoryId, Status, Packages[], Addons[], Images[], Tags[]	1:N Orders, N:1 User
+Orders	Id, GigId, ClientId, PackageLevel, Extras[], TotalAmount, Status, DeliveredAt, AcceptedAt	1:1 OrderEscrow, 1:N OrderDeliveries ? 1:N OrderDeliveryFiles, 1:N OrderReviews, 1:N OrderDisputes ? 1:N OrderDisputeEvidences, 1:1 OrderInvoice — [AutoApproveAt §6.1]
+Contracts	Id, ProjectId, ProposalId, Terms, StartDate, EndDate, Status, TotalAmount	1:N Milestones, 1:1 ContractEscrow, 1:1 ContractInvoice, 1:N ContractReviews, 1:N ContractDisputes ? 1:N ContractDisputeEvidences
+Milestones	Id, ContractId, Title, Amount, DueDate, Status, DeliveryNote, DeliveredAt	N:1 Contract, 1:1 MilestoneEscrow, 1:N MilestoneDeliveries ? 1:N MilestoneDeliveryFiles, 1:N MilestoneDisputes ? 1:N MilestoneDisputeEvidences — [AutoApproveAt §6.1]
+ContractEscrow / OrderEscrow / MilestoneEscrow	Id, ReferenceId, ReferenceType, Amount, Status, PaypalOrderId, PaypalCaptureId, HeldAt, ReleasedAt	ContractEscrow ? N:1 Contract / OrderEscrow ? N:1 Order / MilestoneEscrow ? N:1 Milestone (ßíÇäÇÊ ãäİÕáÉ)
+Wallets	Id, UserId, AvailableBalance, PendingBalance, WithdrawableBalance, Currency	N:1 User, 1:N WalletTransactions
+WalletTransactions	Id, WalletId, Amount, Type, Status, Reference, ProcessedAt, AvailableForWithdrawalAt — §6.1 (Hold 7 ÃíÇã)	N:1 Wallet
+ContractReview / OrderReview	ContractId / OrderId (FK ÅÌÈÇÑí NOT NULL), ReviewerProfileId, RevieweeProfileId, ReviewerType, OverallRating, QualityRating, TimelinessRating, CommunicationRating, ValueRating, Comment, IsVisible, ExpiresAt	ContractReview ? N:1 Contract / OrderReview ? N:1 Order (ßíÇäÇÊ ãäİÕáÉ)
+ContractDispute / OrderDispute / MilestoneDispute	ContractId / OrderId / MilestoneId (FK ÅÌÈÇÑí NOT NULL), InitiatorProfileId, InitiatorType, RespondentProfileId, AdminUserId, Reason, Description, Status, ResolutionType, RefundAmount, DecidedAt	ContractDispute ? N:1 Contract + 1:N ContractDisputeEvidences / OrderDispute ? N:1 Order + 1:N OrderDisputeEvidences / MilestoneDispute ? N:1 Milestone + 1:N MilestoneDisputeEvidences
+Messages	Id, ThreadId, SenderId, Body, Type, Attachments[], IsRead, SentAt	N:1 MessageThread
+Notifications	Id, UserId, Type, Title, Body, IsRead, Channel, CreatedAt	N:1 User
+Categories	Id, Name, NameAr, ParentId, IconUrl, IsActive	1:N Projects, 1:N GigServices
+Subscriptions	Id, UserId, Plan, StartDate, EndDate, IsActive, PaypalSubscriptionId	N:1 User
+ConnectBalance	UserId, FreeBalance, PurchasedBalance, MonthlyUsedCount, LastResetAt, TotalUsed	N:1 AppUser, 1:N ConnectTransactions, 1:N ConnectPurchases
+
+
+
+16.  ãæÇÕİÇÊ RESTful API
+
+16.1  Auth Endpoints
+Method	Endpoint	ÇáæÕİ	Auth Required
+POST	/api/auth/register	ÊÓÌíá ãÓÊÎÏã ÌÏíÏ (Úãíá Ãæ ãÓÊŞá)	?
+POST	/api/auth/login	ÊÓÌíá ÏÎæá — ÅÑÌÇÚ JWT + Refresh Token	?
+POST	/api/auth/refresh	ÊÌÏíÏ ÇáÜ Access Token	?
+POST	/api/auth/logout	ÅáÛÇÁ Refresh Token	?
+POST	/api/auth/forgot-password	ØáÈ ÅÚÇÏÉ ÊÚííä ßáãÉ ÇáãÑæÑ	?
+POST	/api/auth/reset-password	ÊÚííä ßáãÉ ÇáãÑæÑ ÇáÌÏíÏÉ ÈÊæßä	?
+POST	/api/auth/verify-email	ÇáÊÍŞŞ ãä ÇáÈÑíÏ ÈÜ OTP	?
+POST	/api/auth/resend-otp	ÅÚÇÏÉ ÅÑÓÇá OTP	?
+POST	/api/auth/2fa/enable	ÊİÚíá 2FA	?
+POST	/api/auth/2fa/verify	ÇáÊÍŞŞ ãä ßæÏ 2FA	?
+
+16.2  Projects Endpoints
+Method	Endpoint	ÇáæÕİ	Role
+GET	/api/projects	ŞÇÆãÉ ãÔÇÑíÚ ãÚ İáÊÑÉ æÕİÍÇÊ (Pagination)	All
+POST	/api/projects	ÅäÔÇÁ ãÔÑæÚ ÌÏíÏ	Client
+GET	/api/projects/{id}	ÊİÇÕíá ãÔÑæÚ	All
+PUT	/api/projects/{id}	ÊÚÏíá ãÔÑæÚ (Draft İŞØ)	Client
+DELETE	/api/projects/{id}	ÍĞİ ãÔÑæÚ (Draft / Expired)	Client
+POST	/api/projects/{id}/publish	äÔÑ ãÔÑæÚ ? Pending Review	Client
+GET	/api/projects/{id}/proposals	ÚÑæÖ ãÔÑæÚ	Client
+POST	/api/projects/{id}/close	ÅÛáÇŞ ÈÇÈ ÇáÚÑæÖ	Client
+GET	/api/projects/my	ãÔÇÑíÚ ÇáÚãíá ÇáÍÇáí	Client
+GET	/api/projects/recommended	ãÔÇÑíÚ ãŞÊÑÍÉ ááãÓÊŞá	Freelancer
+GET	/api/projects/search	ÈÍË ãÊŞÏã	All
+
+16.3  Proposals Endpoints
+Method	Endpoint	ÇáæÕİ	Role
+POST	/api/proposals	ÊŞÏíã ÚÑÖ Úáì ãÔÑæÚ	Freelancer
+GET	/api/proposals/{id}	ÊİÇÕíá ÚÑÖ	Owner + Client
+PUT	/api/proposals/{id}	ÊÚÏíá ÚÑÖ (ŞÈá ÇáŞÈæá)	Freelancer
+DELETE	/api/proposals/{id}	ÓÍÈ ÚÑÖ	Freelancer
+POST	/api/proposals/{id}/accept	ŞÈæá ÚÑÖ ? ÅäÔÇÁ Contract	Client
+POST	/api/proposals/{id}/reject	ÑİÖ ÚÑÖ	Client
+POST	/api/proposals/{id}/counter	Counter Offer	Client
+POST	/api/proposals/{id}/counter/respond	ÇáÑÏ Úáì Counter Offer	Freelancer
+GET	/api/proposals/my	ÚÑæÖ ÇáãÓÊŞá	Freelancer
+
+16.4  Gig Services Endpoints
+Method	Endpoint	ÇáæÕİ	Role
+GET	/api/gigs	ŞÇÆãÉ ÎÏãÇÊ ãÚ İáÊÑÉ	All
+POST	/api/gigs	ÅäÔÇÁ ÎÏãÉ ÌÏíÏÉ	Freelancer
+GET	/api/gigs/{id}	ÊİÇÕíá ÎÏãÉ	All
+PUT	/api/gigs/{id}	ÊÚÏíá ÎÏãÉ	Freelancer
+DELETE	/api/gigs/{id}	ÍĞİ ÎÏãÉ	Freelancer
+POST	/api/gigs/{id}/pause	ÅíŞÇİ ãÄŞÊ ááÎÏãÉ	Freelancer
+POST	/api/gigs/{id}/orders	ÔÑÇÁ ÎÏãÉ	Client
+GET	/api/gigs/my	ÎÏãÇÊ ÇáãÓÊŞá ÇáÍÇáí	Freelancer
+GET	/api/gigs/search	ÈÍË ãÊŞÏã İí ÇáÎÏãÇÊ	All
+
+16.5  Orders Endpoints
+Method	Endpoint	ÇáæÕİ	Role
+GET	/api/orders	ŞÇÆãÉ ÇáØáÈÇÊ	Client/Freelancer
+GET	/api/orders/{id}	ÊİÇÕíá ØáÈ	Owner
+POST	/api/orders/{id}/start	ÈÏÁ ÊäİíĞ ÇáØáÈ	Freelancer
+POST	/api/orders/{id}/deliver	ÅÑÓÇá ÊÓáíã	Freelancer
+POST	/api/orders/{id}/accept	ŞÈæá ÇáÊÓáíã ? ÊÍÑíÑ Escrow	Client
+POST	/api/orders/{id}/request-revision	ØáÈ ÊÚÏíá	Client
+POST	/api/orders/{id}/dispute	İÊÍ äÒÇÚ	Client/Freelancer
+GET	/api/orders/{id}/deliveries	ÓÌá ÇáÊÓáíãÇÊ	Owner
+
+16.6  Contracts & Milestones
+Method	Endpoint	ÇáæÕİ	Role
+GET	/api/contracts/{id}	ÊİÇÕíá ÚŞÏ	Owner
+POST	/api/contracts/{id}/milestones	ÅÖÇİÉ ãÑÍáÉ	Client
+POST	/api/contracts/{id}/milestones/{mId}/fund	Êãæíá ãÑÍáÉ İí Escrow	Client
+POST	/api/contracts/{id}/milestones/{mId}/deliver	ÅÑÓÇá ÊÓáíã ãÑÍáÉ	Freelancer
+POST	/api/contracts/{id}/milestones/{mId}/approve	ÇáãæÇİŞÉ æÊÍÑíÑ ÇáãÈáÛ	Client
+POST	/api/contracts/{id}/milestones/{mId}/dispute	İÊÍ äÒÇÚ Úáì ãÑÍáÉ	Client/Freelancer
+POST	/api/contracts/{id}/complete	ÅÊãÇã ÇáÚŞÏ ßÇãáÇğ	Client
+
+16.7  Payments & Wallet
+Method	Endpoint	ÇáæÕİ	Role
+POST	/api/payments/paypal/create-order	ÅäÔÇÁ PayPal Order (Escrow)	Client
+POST	/api/payments/paypal/capture-order	Capture ÈÚÏ ãæÇİŞÉ ÇáãÓÊÎÏã	Client
+POST	/api/payments/paypal/create-subscription	ÅäÔÇÁ ÇÔÊÑÇß ÔåÑí	User
+POST	/api/payments/paypal/cancel-subscription	ÅáÛÇÁ ÇáÇÔÊÑÇß	User
+POST	/api/payments/withdraw	ØáÈ ÓÍÈ ÇáÃÑÈÇÍ áÜ PayPal	Freelancer
+GET	/api/wallet/balance	ÑÕíÏ ÇáãÍİÙÉ	User
+GET	/api/wallet/transactions	ÓÌá ÇáãÚÇãáÇÊ	User
+GET	/api/payments/invoices	ŞÇÆãÉ ÇáİæÇÊíÑ	User
+GET	/api/payments/invoices/{id}	ÊİÇÕíá İÇÊæÑÉ	Owner
+
+16.8  Chat & Notifications
+Method	Endpoint	ÇáæÕİ	Role
+GET	/api/message-threads	ŞÇÆãÉ ÇáãÍÇÏËÇÊ	User
+GET	/api/message-threads/{id}/messages	ÑÓÇÆá ãÍÇÏËÉ ãÚ Pagination	User
+POST	/api/message-threads/{id}/messages	ÅÑÓÇá ÑÓÇáÉ	User
+POST	/api/message-threads/{id}/attachments	ÑİÚ ãÑİŞ	User
+POST	/api/message-threads/{id}/call/start	ÈÏÁ Video/Voice Call	User
+GET	/api/notifications	ŞÇÆãÉ ÇáÅÔÚÇÑÇÊ	User
+POST	/api/notifications/{id}/read	ÊÚáíã ßãŞÑæÁ	User
+POST	/api/notifications/read-all	ÊÚáíã Çáßá ßãŞÑæÁ	User
+PUT	/api/notifications/settings	ÊÚÏíá ÅÚÏÇÏÇÊ ÇáÅÔÚÇÑÇÊ	User
+
+16.9  Admin Endpoints
+Method	Endpoint	ÇáæÕİ
+GET	/api/admin/users	ŞÇÆãÉ ßá ÇáãÓÊÎÏãíä ãÚ İáÇÊÑ
+PUT	/api/admin/users/{id}/suspend	ÊÚáíŞ ÍÓÇÈ ãÚ ÓÈÈ
+PUT	/api/admin/users/{id}/verify	ÊæËíŞ åæíÉ ãÓÊÎÏã
+GET	/api/admin/reviews/pending	ŞÇÆãÉ ÇäÊÙÇÑ ãÑÇÌÚÉ ÇáãÔÇÑíÚ æÇáÎÏãÇÊ
+POST	/api/admin/reviews/{id}/approve	ŞÈæá ãÔÑæÚ / ÎÏãÉ
+POST	/api/admin/reviews/{id}/reject	ÑİÖ ãÔÑæÚ / ÎÏãÉ ãÚ ÓÈÈ
+GET	/api/admin/disputes	ßá ÇáäÒÇÚÇÊ ãÚ İáÊÑ ÈÇáÍÇáÉ
+POST	/api/admin/disputes/{id}/resolve	ÅÕÏÇÑ ŞÑÇÑ ÇáäÒÇÚ
+GET	/api/admin/reports/revenue	ÊŞÑíÑ ÇáÅíÑÇÏÇÊ
+GET	/api/admin/reports/activity	ÅÍÕÇÁÇÊ äÔÇØ ÇáãäÕÉ
+GET	/api/admin/audit-log	ÓÌá ÇáÅÌÑÇÁÇÊ ÇáÅÏÇÑíÉ
+
+
+
+17.  ÇáÈäíÉ ÇáÊŞäíÉ (Architecture)
+
+17.1  Backend — .NET 9
+ÇáØÈŞÉ / Çáãßæä	ÇáÊŞäíÉ	ÇáÛÑÖ
+API Layer	ASP.NET Core 9 Web API — Minimal + Controller	RESTful endpoints — Versioning
+Architecture	Clean Architecture + CQRS + MediatR	İÕá ÇáÇåÊãÇãÇÊ — Maintainability
+ORM	Entity Framework Core 9 + Migrations	ŞæÇÚÏ ÇáÈíÇäÇÊ æÇáÚáÇŞÇÊ
+Database	SQL Server 2022 / PostgreSQL 16	ÇáÊÎÒíä ÇáÑÆíÓí
+Auth	ASP.NET Identity + JWT Bearer + Refresh Tokens	ãÕÇÏŞÉ æÊİæíÖ
+Real-Time	SignalR (WebSockets)	ÇáÔÇÊ æÇáÅÔÚÇÑÇÊ ÇáİæÑíÉ
+Cache	Redis	ÇáÌáÓÇÊ — ÇáÅÍÕÇÁÇÊ — Rate Limiting
+File Storage	Azure Blob Storage / AWS S3	ÇáÕæÑ æÇáãáİÇÊ æÇáİíÏíæåÇÊ
+Payment	PayPal REST SDK v2 (Orders + Payouts)	Escrow — ÓÍÈ ÇáÃÑÈÇÍ — Subscriptions
+Email	SendGrid	ÅíãíáÇÊ ÇáäÙÇã æÇáÅÔÚÇÑÇÊ
+SMS / OTP	Twilio / Vonage	ÇáÊÍŞŞ ÈÇáåÇÊİ
+Search	Elasticsearch	ÈÍË ãÊŞÏã İí ÇáãÔÇÑíÚ æÇáÎÏãÇÊ
+Background Jobs	Hangfire	ãåÇã ãÌÏæáÉ: ŞÈæá ÊáŞÇÆí — ÅÛáÇŞ ÇáãÔÇÑíÚ
+Logging	Serilog + Seq	ÊÓÌíá ÇáÃÍÏÇË æÇáÃÎØÇÁ
+API Docs	Swagger / OpenAPI 3.0	ÊæËíŞ ÊİÇÚáí
+Validation	FluentValidation	ÇáÊÍŞŞ ãä ÕÍÉ ÇáÈíÇäÇÊ
+Mapping	AutoMapper	ÊÍæíá DTOs
+Testing	xUnit + Moq + TestContainers	Unit + Integration Tests
+
+17.2  Frontend — Next.js 15
+Çáãßæä	ÇáÊŞäíÉ	ÇáÛÑÖ
+Framework	Next.js 15 (App Router)	SSR + SSG + ISR + CSR
+Language	TypeScript 5	Type Safety — Less Bugs
+Styling	Tailwind CSS 4 + shadcn/ui	ÊÕãíã ÓÑíÚ æãÊÓŞ
+State	Zustand	Global State Îİíİ æÓÑíÚ
+Data Fetching	TanStack Query v5	Server State + Cache + Revalidation
+Forms	React Hook Form + Zod	Forms + Validation Şæí
+Real-Time	@microsoft/signalr JS	ÇáÇÊÕÇá ÈÜ SignalR Backend
+Rich Text	TipTap	ãÍÑÑ äÕæÕ ááæÕİ æÇáãÊØáÈÇÊ
+File Upload	Uppy + Direct to S3	ÑİÚ ãáİÇÊ ÓÑíÚ ÈÏæä ÖÛØ Úáì ÇáÜ API
+Charts	Recharts	ÇáÅÍÕÇÁÇÊ æÇáÑÓæã ÇáÈíÇäíÉ
+i18n	next-intl	ÏÚã ÇáÚÑÈíÉ (RTL) æÇáÅäÌáíÒíÉ
+Auth	NextAuth.js v5	ÅÏÇÑÉ ÇáÌáÓÇÊ ãä ÌÇäÈ ÇáÜ Frontend
+PayPal	@paypal/react-paypal-js	ÒÑ ÏİÚ PayPal ÌÇåÒ
+SEO	Next.js Metadata API + next-sitemap	SEO ãÍÓøä
+Testing	Jest + Testing Library + Playwright	Unit + E2E
+
+
+
+18.  ãÊØáÈÇÊ ÇáÃãÇä
+
+ÇáÌÇäÈ	ÇáÅÌÑÇÁ	ÇáÃæáæíÉ
+ÇáãÕÇÏŞÉ	JWT ŞÕíÑ ÇáÚãÑ (15 ÏŞíŞÉ) + Refresh Token Øæíá (7 ÃíÇã) + ÊÎÒíä Âãä	ÚÇáíÉ ÌÏÇğ
+ÇáÊİæíÖ	Role-Based + Resource-Based Authorization İí ßá endpoint	ÚÇáíÉ ÌÏÇğ
+ßáãÇÊ ÇáãÑæÑ	BCrypt Hashing (cost=12) — áÇ ÊõÎÒóøä ÃÈÏÇğ ßäÕ	ÚÇáíÉ ÌÏÇğ
+ÇáÇÊÕÇáÇÊ	HTTPS/TLS 1.3 Úáì ßá ÇáÇÊÕÇáÇÊ	ÚÇáíÉ ÌÏÇğ
+PayPal	Webhook Signature Verification — áÇ ÊÎÒíä ÃÑŞÇã ÈØÇŞÇÊ	ÚÇáíÉ ÌÏÇğ
+SQL Injection	Parameterized Queries — EF Core	ÚÇáíÉ
+XSS	Content Security Policy — Output Encoding	ÚÇáíÉ
+CSRF	Anti-CSRF Tokens — SameSite Cookies	ÚÇáíÉ
+Rate Limiting	Redis-backed Rate Limiting áßá endpoint	ÚÇáíÉ
+File Upload	ÇáÊÍŞŞ ãä ÇáäæÚ + Scan ÈÜ Antivirus + ÍÏ ÇáÍÌã	ãÊæÓØÉ-ÚÇáíÉ
+2FA	TOTP (Google Authenticator) — ÅÌÈÇÑí ááÜ Admin	ÚÇáíÉ
+Audit Log	ÊÓÌíá ßá ÇáÅÌÑÇÁÇÊ ÇáÍÓÇÓÉ ãÚ IP + User + Timestamp	ãÊæÓØÉ
+ÈíÇäÇÊ ÍÓÇÓÉ	ÊÔİíÑ AES-256 ááÈíÇäÇÊ ÇáÔÎÕíÉ ÇáÍÓÇÓÉ İí DB	ãÊæÓØÉ
+
+
+
+19.  ÇáãÊØáÈÇÊ ÛíÑ ÇáæÙíİíÉ (NFRs)
+
+ÇáãÚíÇÑ	ÇáåÏİ	ØÑíŞÉ ÇáŞíÇÓ
+ÇáÃÏÇÁ	ÇÓÊÌÇÈÉ API < 300ms (P95) — ÊÍãíá ÇáÕİÍÉ < 2s	k6 Load Testing — Lighthouse
+ÇáÊÒÇãä	10,000 ãÓÊÎÏã äÔØ íæãíÇğ (MVP) — 100K ãÚ Scale	Load Testing
+ÇáÊæİÑ (Uptime)	99.5% SLA (MVP) — 99.9% ÈÚÏ Scaling	Azure / AWS Monitor
+ŞÇÈáíÉ ÇáÊæÓÚ	Horizontal Scaling — Microservices Ready	Docker + Kubernetes
+SEO	Core Web Vitals: LCP < 2.5s¡ CLS < 0.1¡ FID < 100ms	Google PageSpeed
+ÏÚã RTL	æÇÌåÉ ÚÑÈíÉ 100% RTL ãÚ ÏÚã ÅäÌáíÒí LTR	ÇÎÊÈÇÑ íÏæí + Axe
+ÅãßÇäíÉ ÇáæÕæá	WCAG 2.1 Level AA	Axe Accessibility Scanner
+ÇáÊæÇİŞ	Chrome 120+ / Firefox 120+ / Safari 17+ / Edge 120+	BrowserStack
+ÇáÇÓÊÌÇÈÉ	Mobile-First — ÔÇÔÇÊ 320px-4K	Responsive Design Testing
+ÇáäÓÎ ÇáÇÍÊíÇØí	Daily DB Backup — Point-in-Time Recovery	Azure Backup
+
+
+
+20.  ÎÇÑØÉ ÇáØÑíŞ (Roadmap)
+
+ÇáãÑÍáÉ	ÇáãÏÉ	ÇáãíÒÇÊ
+MVP — Phase 1	ÔåÑ 1-3	Auth + ãáİÇÊ ÔÎÕíÉ + äÔÑ ãÔÇÑíÚ + ÇáÚÑæÖ + ÔÑÇÁ ÎÏãÇÊ + Escrow PayPal + ÔÇÊ ÃÓÇÓí + ÊŞííãÇÊ
+Beta — Phase 2	ÔåÑ 4-5	ãÑÇÍá Milestones + äÒÇÚÇÊ + ãÍİÙÉ + ÓÍÈ ÃÑÈÇÍ + áæÍÉ Admin ßÇãáÉ + Connects
+Launch — Phase 3	ÔåÑ 6	ÎØØ ÇÔÊÑÇß + ãÓÊæíÇÊ ÇáãÓÊŞáíä + ÊÍŞŞ åæíÉ + ÅÔÚÇÑÇÊ Email/SMS + ÈÍË Elasticsearch
+Growth — Phase 4	ÔåÑ 7-9	Video Call + ÊŞÇÑíÑ ãÊŞÏãÉ + AI Matching + Agency/Teams + Mobile PWA
+Scale — Phase 5	ÔåÑ 10-12	Mobile Native App + API ÚÇã + Enterprise Plans + ÈÑäÇãÌ ÅÍÇáÉ
+
+
+
+21.  åíßá ÇáãÔÑæÚ (Project Structure)
+
+21.1  Backend — .NET 9 Clean Architecture
+ÇáãÌáÏ/ÇáãÔÑæÚ	ÇáÛÑÖ
+FreelanceHub.API	Controllers — Middlewares — Program.cs — DI Configuration
+FreelanceHub.Application	Use Cases — Commands/Queries (CQRS) — DTOs — Service Interfaces — Validators
+FreelanceHub.Domain	Entities — Aggregates — Domain Events — Enums — Value Objects — Interfaces
+FreelanceHub.Infrastructure	EF Core Context — Repositories — External Services (PayPal/SendGrid/Twilio) — Migrations
+FreelanceHub.SignalR	ChatHub — NotificationHub — SignalR Configuration
+FreelanceHub.Tests.Unit	Unit Tests áßá Use Case
+FreelanceHub.Tests.Integration	Integration Tests ãÚ TestContainers
+
+21.2  Frontend — Next.js 15
+ÇáãÌáÏ	ÇáÛÑÖ
+src/app/	App Router — Pages — Layouts — Loading/Error States
+src/app/(auth)/	ÕİÍÇÊ Login — Register — Forgot Password
+src/app/(dashboard)/	áæÍÉ ÊÍßã ÇáÚãíá æÇáãÓÊŞá
+src/app/(marketplace)/	ÊÕİÍ ÇáãÔÇÑíÚ æÇáÎÏãÇÊ
+src/app/admin/	áæÍÉ ÇáÅÏÇÑÉ
+src/components/	UI Components ãŞÓãÉ: common / projects / gigs / chat / payments
+src/hooks/	Custom Hooks: useAuth — useSocket — usePayPal — useNotifications
+src/store/	Zustand Stores: auth — cart — notifications — chat
+src/lib/	API Client — PayPal Config — SignalR Client — Utils
+src/types/	TypeScript Interfaces áßá Entity
+src/i18n/	ãáİÇÊ ÇáÊÑÌãÉ AR/EN
+public/	ÇáÃÕæá ÇáËÇÈÊÉ: ÕæÑ — ÃíŞæäÇÊ — ÇáÎØæØ
+
+?  FreelanceHub SRS v2.0  —  æËíŞÉ ãßÊãáÉ ÌÇåÒÉ ááÊØæíÑ
+Backend: .NET 9  |  Frontend: Next.js 15  |  Payment: PayPal Only  |  DB: SQL Server
+
+
+22.  äÙÇã Connects ÇáŞÇÈá ááÊåíÆÉ (Configurable Connects System)
+
+? ãÈÏÃ ÇáÊÕãíã: ÌãíÚ ŞæÇÚÏ äÙÇã Connects ŞÇÈáÉ ááÊÚÏíá ÇáßÇãá ãä áæÍÉ ÇáÃÏãä Ïæä ÇáÍÇÌÉ áÃí ÊÛííÑ İí ÇáßæÏ. ÇáäÙÇã íÚãá ÈãäØŞ ÃÚãÇá ÏíäÇãíßí ãõÓÊÎÑóÌ ãä ÌÏæá ÇáÅÚÏÇÏÇÊ.
+
+22.1  ÃäãÇØ ÊÔÛíá ÇáäÙÇã (Operation Modes)
+íÊíÍ ÇáäÙÇã ááÃÏãä ÇÎÊíÇÑ ÃÍÏ ÇáÃäãÇØ ÇáÃÑÈÚÉ ÇáÊÇáíÉ ßÓíÇÓÉ ÇİÊÑÇÖíÉ ááãäÕÉ:
+
+ÇáäãØ (Mode)	ÇáæÕİ	Óáæß ÇáäÙÇã
+A — Unlimited	ÚÑæÖ ÛíÑ ãÍÏæÏÉ ÈÏæä ŞíæÏ	áÇ íõÓÊåáß Ãí Connects — áÇ íõØáÈ ÑÕíÏ
+B — Monthly Cap	ÍÏ ÔåÑí ááÚÑæÖ ÍÓÈ ãÓÊæì ÇáãÓÊŞá	íõÍÓÈ ÚÏÇÏ ÔåÑí áßá ãÓÊŞá — íõãäÚ ÇáÊŞÏíã ÚäÏ ÇáæÕæá ááÍÏ
+C — Connects Only	ßá ÚÑÖ íÓÊåáß ÚÏÏ X ãä ÇáÜ Connects	íõÎÕã ÇáÑÕíÏ İæÑ ÇáÊŞÏíã — íõãäÚ ÇáÊŞÏíã ÚäÏ äİÇÏ ÇáÑÕíÏ
+D — Hybrid (Cap + Boost)	ÍÏ ÔåÑí ãÌÇäí ãÚ ÅãßÇäíÉ Boost ÈÜ Connects	íõÓÊÎÏã ÇáÍÏ ÇáÔåÑí ÃæáÇğ — ÈÚÏ äİÇÏå íõØáÈ ÇÓÊÎÏÇã Connects
+
+22.2  ÅÚÏÇÏÇÊ ÇáÃÏãä (Admin Configuration Parameters)
+íÊã ÊÎÒíä ÇáÅÚÏÇÏÇÊ İí ÌÏæá SystemConnectSettings æíãßä ÊÚÏíáåÇ ãä áæÍÉ ÇáÃÏãä İí Ãí æŞÊ:
+
+ÇÓã ÇáÅÚÏÇÏ	ÇáäæÚ	ÇáŞíãÉ ÇáÇİÊÑÇÖíÉ	ÇáæÕİ
+ConnectsOperationMode	Enum (A/B/C/D)	D	äãØ ÊÔÛíá ÇáäÙÇã ÇáÍÇáí
+ConnectsPerBid_Normal	Integer	2	ÊßáİÉ ÇáÚÑÖ ÇáÚÇÏí (ÇáäãØ C/D)
+ConnectsPerBid_Boosted	Integer	5	ÊßáİÉ ÇáÚÑÖ ÇáãÚÒóøÒ (ÌãíÚ ÇáÃäãÇØ)
+ConnectsPerGigPublish	Integer	0	ÊßáİÉ äÔÑ Gig ÌÏíÏÉ (0 = ãÌÇäí)
+EnableConnectsOnBidding	Boolean	true	ÊİÚíá/ÊÚØíá ÎÕã Connects ÚäÏ ÇáÊŞÏíã
+EnableConnectsOnGigPublish	Boolean	false	ÊİÚíá/ÊÚØíá ÎÕã Connects ÚäÏ äÔÑ Gig
+EnableConnectsOnBoost	Boolean	true	ÊİÚíá/ÊÚØíá ÎÕã Connects Úáì ÇáÚÑæÖ ÇáãÚÒóøÒÉ
+MonthlyCapByLevel_New	Integer	10	ÇáÍÏ ÇáÔåÑí ááãÓÊŞá ÇáãÈÊÏÆ (ÇáäãØ B/D)
+MonthlyCapByLevel_Active	Integer	20	ÇáÍÏ ÇáÔåÑí ááãÓÊŞá ÇáäÔØ
+MonthlyCapByLevel_Pro	Integer	40	ÇáÍÏ ÇáÔåÑí ááãÓÊŞá Pro
+MonthlyCapByLevel_TopRated	Integer	60	ÇáÍÏ ÇáÔåÑí ááÜ Top Rated
+ConnectPrice_USD	Decimal	0.15	ÓÚÑ ÔÑÇÁ Connect æÇÍÏ ÈÇáÏæáÇÑ
+ConnectPackages	JSON Array	[10,25,50,100]	ÍÒã ÇáÔÑÇÁ ÇáãÊÇÍÉ ÈÚÏÏ ÇáÜ Connects
+ConnectsExpiryDays	Integer	365	ãÏÉ ÕáÇÍíÉ ÇáÜ Connects ÇáãÔÊÑÇÉ ÈÇáÃíÇã
+FreeConnectsExpiryDays	Integer	30	ãÏÉ ÕáÇÍíÉ ÇáÜ Connects ÇáãÌÇäíÉ ÈÇáÃíÇã
+RefundOnClientRejectHours	Integer	24	ÇÓÊÑÏÇÏ Connects ÅĞÇ ÑİÖ ÇáÚãíá ÎáÇá X ÓÇÚÉ
+EnableAutoRefundOnReject	Boolean	true	ÊİÚíá/ÊÚØíá ÇáÇÓÊÑÏÇÏ ÇáÊáŞÇÆí ÚäÏ ÇáÑİÖ
+
+22.3  ÇáãÊØáÈÇÊ ÇáæÙíİíÉ (Functional Requirements)
+
+ÇáãÚÑøİ	ÇáãÊØáÈ
+FR-CON-01	íÌÈ Ãä íÊãßä ÇáÃÏãä ãä ÊÛííÑ äãØ ÇáÊÔÛíá (A/B/C/D) ãä áæÍÉ ÇáÅÏÇÑÉ Ïæä ÅíŞÇİ ÇáãäÕÉ¡ ãÚ ÓÑíÇä ÇáÊÛííÑ İæÑÇğ Úáì ÇáØáÈÇÊ ÇáÌÏíÏÉ İŞØ.
+FR-CON-02	İí ÇáäãØ B æD¡ íÌÈ ÅÚÇÏÉ ÊÚííä ÇáÚÏÇÏ ÇáÔåÑí ÊáŞÇÆíÇğ İí Ãæá íæã ãä ßá ÔåÑ ãíáÇÏí áßá ãÓÊŞá Úáì ÍÏÉ (Job ãÌÏæá).
+FR-CON-03	íÌÈ Ãä íÊãßä ÇáÃÏãä ãä ÊÚØíá ÎÕã Connects Úáì ÇáÊŞÏíã (Bidding) ãÓÊŞáÇğ Úä ÎÕã ÇáäÔÑ (Gig Publishing) æÚä ÎÕã Boost.
+FR-CON-04	ÚäÏ ÊİÚíá ÎÕã Gig Publishing¡ íõÎÕã ÇáÑÕíÏ İæÑ ÅÑÓÇá ÇáÎÏãÉ ááãÑÇÌÚÉ æáíÓ ÚäÏ ÇáãæÇİŞÉ. ÅĞÇ ÑõİÖÊ ÇáÎÏãÉ¡ íõÚÇÏ ÇáÑÕíÏ ßÇãáÇğ.
+FR-CON-05	íÌÈ Ãä íÊãßä ÇáãÓÊŞá ãä ÔÑÇÁ Connects ãä ÎáÇá ÍÒã ãÍÏÏÉ ÊõÚÑóøİ ãä ÇáÃÏãä. ßá ÔÑÇÁ íõäÔÆ ÓÌáÇğ İí ConnectTransactions ÈÊÇÑíÎ ÇäÊåÇÁ ÇáÕáÇÍíÉ.
+FR-CON-06	íÌÈ Ãä íØÈŞ ÇáäÙÇã ÓíÇÓÉ FIFO (First-In First-Out) ÚäÏ ÇÓÊåáÇß Connects: íõÓÊåáß ÃŞÏã ÑÕíÏ ÃæáÇğ áÖãÇä ÇäÊåÇÁ ÕáÇÍíÉ ÇáÃŞÏã ŞÈá ÇáÃÍÏË.
+FR-CON-07	ÚäÏ ÇäÊåÇÁ ÕáÇÍíÉ Connects ÛíÑ ÇáãÓÊÎÏãÉ¡ íÌÈ ÅÑÓÇá ÅÔÚÇÑ ŞÈá 7 ÃíÇã ãä ÇáÇäÊåÇÁ æíõÚÏóøá ÇáÑÕíÏ ÊáŞÇÆíÇğ ÚÈÑ Job ãÌÏæá.
+FR-CON-08	İí ÇáäãØ D (Hybrid): íõÚÑÖ ááãÓÊŞá ÈæÖæÍ ÑÕíÏå ÇáãÌÇäí ÇáãÊÈŞí æÇáÜ Connects ÇáãÔÊÑÇÉ Úáì ÍÏÉ ŞÈá ÇáÊŞÏíã.
+FR-CON-09	ÚäÏ ÑİÖ ÇáÚãíá ááÚÑÖ Öãä İÊÑÉ EnableAutoRefundOnReject¡ íÌÈ ÇÓÊÑÏÇÏ ÇáÜ Connects ÇáãÓÊåáßÉ ÊáŞÇÆíÇğ ãÚ ÅÔÚÇÑ ááãÓÊŞá.
+FR-CON-10	íÌÈ ÊæİíÑ æÇÌåÉ Admin áãäÍ Connects íÏæíÇğ áÃí ãÓÊŞá (Promotional / Compensatory) ãÚ ãáÇÍÙÉ ÇáÓÈÈ İí Audit Log.
+
+22.4  ŞæÇÚÏ ÇáÊÍŞŞ (Validation Rules)
+
+?VR-CON-01: ŞÈá ÎÕã Ãí Connects¡ íÌÈ ÇáÊÍŞŞ ãä: (Ã) æÌæÏ ÑÕíÏ ßÇİò¡ (È) Ãä ÇáÎÕã ãİÚøá áåĞÇ ÇáäæÚ ãä ÇáÚãáíÉ¡ (Ì) Ãä ÇáÜ Connects ÛíÑ ãäÊåíÉ ÇáÕáÇÍíÉ.
+?VR-CON-02: İí ÇáäãØ B æD¡ íÌÈ ÇáÊÍŞŞ ãä Ãä ÚÏÇÏ ÇáÔåÑ ÇáÍÇáí ÃŞá ãä ÇáÍÏ ÇáãÍÏÏ áãÓÊæì ÇáãÓÊŞá ŞÈá ÇáÓãÇÍ ÈÇáÊŞÏíã.
+?VR-CON-03: ÊßÇáíİ Connects íÌÈ Ãä Êßæä ÃÚÏÇÏÇğ ÕÍíÍÉ ãæÌÈÉ (Integer > 0). ÇáŞíãÉ ÕİÑ ÊÚäí ãÌÇäí æáíÓ ãÚØóøá.
+?VR-CON-04: ãÏÉ ÇáÕáÇÍíÉ ConnectsExpiryDays íÌÈ Ãä Êßæä Èíä 30 æ730 íæãÇğ. ÇáŞíãÉ -1 ÊÚäí áÇ ÊäÊåí.
+?VR-CON-05: áÇ íãßä ÊÛííÑ äãØ ÇáÊÔÛíá Åáì D (Hybrid) ÅĞÇ ßÇäÊ ŞíãÉ MonthlyCapByLevel áÃí ãÓÊæì ÊÓÇæí ÕİÑÇğ.
+?VR-CON-06: áÇ íõÓãÍ ÈÅÌÑÇÁ ÇÓÊÑÏÇÏ ÅĞÇ ãÖì Úáì ÇáÊŞÏíã ÃßËÑ ãä RefundOnClientRejectHours¡ ÍÊì áæ Êã ÑİÖ ÇáÚÑÖ áÇÍŞÇğ.
+
+22.5  ÇáÍÇáÇÊ ÇáÍÏøíÉ (Edge Cases)
+
+ÇáÍÇáÉ	ÇáÓáæß ÇáãÊæŞÚ
+ÊÛííÑ äãØ ÇáÊÔÛíá æÚÑæÖ ãÚáøŞÉ	ÇáÚÑæÖ ÇáãŞÏóøãÉ ŞÈá ÇáÊÛííÑ áÇ ÊÊÃËÑ — ÇáÍÓÇÈÇÊ ÇáÌÏíÏÉ ÊØÈóøŞ Úáì ÇáØáÈÇÊ ÇáÌÏíÏÉ İŞØ
+ÑÕíÏ íßİí ááÚÑÖ ÇáÚÇÏí áßä áÇ íßİí ááÜ Boost	ÇáÓãÇÍ ÈÇáÚÑÖ ÇáÚÇÏí æÅÎØÇÑ ÇáãÓÊŞá Ãä Boost ÛíÑ ãÊÇÍ
+ÇäÊåÇÁ ÕáÇÍíÉ ÌÒÁ ãä ÇáÑÕíÏ ÎáÇá ÇáÊŞÏíã	ÇÓÊåáÇß ÇáÜ Connects ÇáÕÇáÍÉ ÃæáÇğ — ÅĞÇ áã íßİö ÑÕíÏ ÕÇáÍ íõÑİÖ ÇáØáÈ
+ãäÍ Admin Connects áãÓÊŞá ãõÚáóøŞ ÇáÍÓÇÈ	íõÓãÍ ÈãäÍ ÇáÑÕíÏ — ÇáÑÕíÏ íõÍİóÙ æíõÓÊÎÏã ÈÚÏ ÑİÚ ÇáÊÚáíŞ
+ÊŞáíá ÇáÍÏ ÇáÔåÑí æÚÏÇÏ ÃÚáì ãä ÇáÍÏ ÇáÌÏíÏ	áÇ íõØÈóøŞ ÃËÑ ÑÌÚí — íäÊÙÑ ÅÚÇÏÉ ÇáÊÚííä İí Ãæá ÇáÔåÑ ÇáŞÇÏã
+ÔÑÇÁ Connects æÇäÊåÇÁ ÕáÇÍíÉ ÇáÇÔÊÑÇß İí äİÓ ÇáæŞÊ	Connects ÇáãÔÊÑÇÉ ãÍÊİÙÉ ÈÕáÇÍíÊåÇ ÇáãÓÊŞáÉ — áÇ ÊÊÃËÑ ÈÇäÊåÇÁ ÇáÇÔÊÑÇß
+
+22.6  ßíÇäÇÊ ŞÇÚÏÉ ÇáÈíÇäÇÊ (Database Entities)
+
+ÇáÌÏæá / ÇáßíÇä	ÇáÍŞæá ÇáÑÆíÓíÉ	ÇáÛÑÖ
+SystemConnectSettings	Id, SettingKey, SettingValue, DataType, LastUpdatedBy, UpdatedAt	ãÎÒä ãÑßÒí áÌãíÚ ÅÚÏÇÏÇÊ Connects ÇáŞÇÈáÉ ááÊåíÆÉ
+ConnectBalances	Id, UserId, FreeBalance, PurchasedBalance, MonthlyUsedCount, LastResetAt	ÑÕíÏ ÇáÜ Connects ÇáÍÇáí áßá ãÓÊŞá
+ConnectTransactions	Id, UserId, Amount, TransactionType (Earn/Spend/Expire/Refund/Grant), ReferenceId, ReferenceType, ExpiresAt, CreatedAt	ÓÌá ßÇãá áßá ÚãáíÇÊ ÇáÜ Connects
+ConnectPurchases	Id, UserId, PackageSize, AmountPaid_USD, PaypalOrderId, PurchasedAt, ExpiresAt	ÓÌáÇÊ ãÔÊÑíÇÊ ÇáÜ Connects
+
+22.7  Admin API Endpoints ááÜ Connects
+
+Method	Endpoint	ÇáæÕİ
+GET	/api/admin/connects/settings	ÇÓÊÑÌÇÚ ÌãíÚ ÅÚÏÇÏÇÊ äÙÇã Connects
+PUT	/api/admin/connects/settings	ÊÍÏíË ÅÚÏÇÏ Ãæ ÃßËÑ ÏİÚÉğ æÇÍÏÉğ (Batch Update)
+POST	/api/admin/connects/grant	ãäÍ Connects áãÓÊŞá ãÍÏÏ ãÚ ÓÈÈ
+GET	/api/admin/connects/transactions	ÚÑÖ ÓÌá ãÚÇãáÇÊ Connects ãÚ İáÇÊÑ
+POST	/api/admin/connects/expire-batch	ÊÔÛíá íÏæí áÜ Job ÇäÊåÇÁ ÇáÕáÇÍíÉ
+GET	/api/connects/balance	ÑÕíÏ ÇáÜ Connects ÇáÎÇÕ ÈÇáãÓÊŞá ÇáÍÇáí
+POST	/api/connects/purchase	ÔÑÇÁ ÍÒãÉ Connects ÚÈÑ PayPal
+GET	/api/connects/history	ÓÌá ãÚÇãáÇÊ Connects ÇáÎÇÕÉ ÈÇáãÓÊŞá
+
+
+
+23.  äÙÇã ÇáÈÍË æÇáÊÑÊíÈ (Search & Ranking System)
+
+? ãÈÏÃ ÇáÊÕãíã: äÙÇã ÇáÊÑÊíÈ ãõÕãóøã ßãÍÑß ŞÇÈá ááÊåíÆÉ ÇáßÇãáÉ — ÃæÒÇä ÇáÚæÇãá ŞÇÈáÉ ááÊÚÏíá ãä ÇáÃÏãä¡ æÏÑÌÇÊ ÇáÊÑÊíÈ ÊõÚÇÏ ÍÓÇÈåÇ ÏæÑíÇğ ÚÈÑ Background Jobs ãÚ ÖãÇäÇÊ ÚÏÇáÉ ÇáÙåæÑ ááÈÇÆÚíä ÇáÌÏÏ.
+
+23.1  ÚæÇãá ÍÓÇÈ SearchScore
+ÊõÍÓÈ ÏÑÌÉ ÇáÈÍË SearchScore ßãÌãæÚ ãÑÌøÍ áÚæÇãá ÇáÃÏÇÁ ÇáÊÇáíÉ. ÌãíÚ ÇáÃæÒÇä ŞÇÈáÉ ááÊÚÏíá ãä ÇáÃÏãä:
+
+ÇáãÚÑøİ	ÚÇãá ÇáÊÑÊíÈ	ÇáäØÇŞ	ÇáæÒä ÇáÇİÊÑÇÖí	ØÑíŞÉ ÇáÍÓÇÈ
+SF-01	ãÓÊæì ÇáãÓÊŞá (SellerLevel)	0.0 — 1.0	25%	New=0.2 / Active=0.5 / Pro=0.75 / TopRated=1.0
+SF-02	ãÊæÓØ ÇáÊŞííã (AvgRating)	0.0 — 1.0	25%	(AvgRating - 1) / 4 ãæÒæäÇğ ÈÚÏÏ ÇáÊŞííãÇÊ
+SF-03	ÇáØáÈÇÊ ÇáãßÊãáÉ (CompletedOrders)	0.0 — 1.0	15%	log10(N+1) / log10(MaxN+1) — ãõØÈóøÚ áæÛÇÑíÊãíÇğ
+SF-04	ãÚÏá ÇáÅáÛÇÁ (CancellationRate)	0.0 — 1.0	15%	(1 - CancellationRate) — ÚŞæÈÉ ÊÕÇÚÏíÉ ÚäÏ ÇáÊÌÇæÒ 10%
+SF-05	ÓÑÚÉ ÇáÇÓÊÌÇÈÉ (ResponseScore)	0.0 — 1.0	10%	1 - (AvgResponseHours / MaxResponseHours) ÈÍÏ ÃŞÕì 48h
+SF-06	ãÚÏá ÇáÊÓáíã İí ÇáæŞÊ (OnTimeDelivery)	0.0 — 1.0	10%	OnTimeCount / TotalDeliveries
+SF-07	Boost ÇáãÏİæÚ (PaidBoost)	0.0 Ãæ ËÇÈÊ	ãõÖÇİ	ÏÑÌÉ ÅÖÇİíÉ ËÇÈÊÉ áİÊÑÉ ÇáÜ Boost — áÇ ÊÊÌÇæÒ 30% ãä ÇáÏÑÌÉ ÇáÅÌãÇáíÉ
+
+ÕíÛÉ ÇáÍÓÇÈ ÇáäåÇÆíÉ:
+SearchScore = (SF01 × W1) + (SF02 × W2) + (SF03 × W3) + (SF04 × W4) + (SF05 × W5) + (SF06 × W6) + BoostBonus
+
+23.2  ÇáãÊØáÈÇÊ ÇáæÙíİíÉ (FR-SEARCH-XX)
+
+ÇáãÚÑøİ	ÇáãÊØáÈ
+FR-SEARCH-01	íÌÈ Ãä íÊãßä ÇáÃÏãä ãä ÊÚÏíá ÃæÒÇä ÚæÇãá ÇáÊÑÊíÈ (W1-W6) ãä áæÍÉ ÇáÅÏÇÑÉ¡ ãÚ ÇáÊÍŞŞ ÇáÊáŞÇÆí ãä Ãä ãÌãæÚ ÇáÃæÒÇä íÓÇæí 100%.
+FR-SEARCH-02	íÌÈ ÅÚÇÏÉ ÍÓÇÈ SearchScore áÌãíÚ ÇáÈÇÆÚíä ÚÈÑ Job íæãí ãÌÏæá (Daily Recalculation Job) íÚãá íæãíÇğ İí ÃæŞÇÊ ÇáĞÑæÉ ÇáãäÎİÖÉ.
+FR-SEARCH-03	íÌÈ ÅÚÇÏÉ ÍÓÇÈ SearchScore İæÑíÇğ (Event-Driven) ÚäÏ æŞæÚ ÃÍÏÇË: ÅßãÇá ØáÈ¡ ÊáŞøí ÊŞííã ÌÏíÏ¡ ÑİÚ ãÓÊæì ÇáãÓÊŞá¡ ÇäÊåÇÁ Boost.
+FR-SEARCH-04	íÌÈ ÊØÈíŞ ÂáíÉ ÚÏÇáÉ ÇáÙåæÑ (Fairness Boost) ÊãäÍ ÇáãÓÊŞáíä ÇáÌÏÏ (New Level) ÏİÚÉ ãÄŞÊÉ áÃæá 30 íæãÇğ ÈÚÏ ÇáÊÓÌíá áÖãÇä ÙåæÑåã İí ÇáÕİÍÇÊ ÇáÃæáì.
+FR-SEARCH-05	íÌÈ ÊÎÒíä ÇáÏÑÌÇÊ ÇáãÍÓæÈÉ İí ÍŞá ãİåÑÓ SearchScore İí ÌÏÇæá FreelancerProfiles æGigServices — áÇ íõÚÇÏ ÇáÍÓÇÈ ÚäÏ ßá ÇÓÊÚáÇã.
+FR-SEARCH-06	ÇáÚÑæÖ ÇáãÚÒóøÒÉ (Boosted Listings) íÌÈ Ãä ÊÙåÑ ÈæÖæÍ ÈÚáÇãÉ “ããíóøÒ” áÊãííÒåÇ Úä äÊÇÆÌ ÇáÊÑÊíÈ ÇáÚÖæí.
+FR-SEARCH-07	íÌÈ ÏÚã ÇáÈÍË ãÊÚÏÏ ÇáãÚÇííÑ: ÇáßáãÇÊ ÇáãİÊÇÍíÉ¡ ÇáİÆÉ¡ äØÇŞ ÇáÓÚÑ¡ ãÓÊæì ÇáãÓÊŞá¡ æŞÊ ÇáÊÓáíã¡ ÇáÊŞííã ÇáÃÏäì — ãÚ ÅãßÇäíÉ ÇáÌãÚ.
+FR-SEARCH-08	íÌÈ ÊØÈíŞ ÍãÇíÉ ãä ÇáÊáÇÚÈ: ÑÕÏ ÃäãÇØ ÇáÊŞííãÇÊ ÇáãÊßÑÑÉ ãä ÍÓÇÈÇÊ ãÊÔÇÈåÉ ÇáÜ IP/Device¡ æÅíŞÇİ ÊÃËíÑåÇ ÊáŞÇÆíÇğ ÍÊì ãÑÇÌÚÉ ÇáÃÏãä.
+FR-SEARCH-09	íÌÈ Ãä ÊõÚÇÏ ÏÑÌÉ ãÚÏá ÇáÅáÛÇÁ Åáì ÇáÕİÑ (ÚŞæÈÉ ßÇãáÉ) ÅĞÇ ÊÌÇæÒÊ äÓÈÉ ÇáÅáÛÇÁ 30% ÎáÇá ÂÎÑ 90 íæãÇğ¡ ÈÛÖ ÇáäÙÑ Úä ÈÇŞí ÇáÚæÇãá.
+FR-SEARCH-10	íÌÈ ÊæİíÑ æÇÌåÉ ÃÏãä áÚÑÖ ÊæÒíÚ ÇáÏÑÌÇÊ æÅÌÑÇÁ simulations Úáì ÊÃËíÑ ÊÚÏíá ÇáÃæÒÇä ŞÈá ÇáÊØÈíŞ ÇáİÚáí.
+
+23.3  ÂáíÉ ÚÏÇáÉ ÇáÙåæÑ (Fairness & Anti-Manipulation)
+
+ÓíÇÓÉ ÚÏÇáÉ ÇáÙåæÑ ááÈÇÆÚíä ÇáÌÏÏ (New Sellers Visibility Policy):
+
+?íõãäÍ ÇáãÓÊŞá ÇáÌÏíÏ NewcomerBoost = 0.3 (ŞíãÉ ãÄŞÊÉ) áÃæá 30 íæãÇğ¡ íÊäÇŞÕ ÎØíÇğ ÍÊì ÇáÕİÑ İí Çáíæã ÇáÜ 30.
+?íÊã ÊÎİíÖ NewcomerBoost ãÈßÑÇğ ÅĞÇ ÍÕá ÇáãÓÊŞá Úáì ÃßËÑ ãä 3 ØáÈÇÊ ãßÊãáÉ ŞÈá ÇäÊåÇÁ ÇáãÏÉ.
+?íõÚÑÖ İí äÊÇÆÌ ÇáÈÍË ãÇ áÇ íŞá Úä 10% ãä ÇáãäÇÕÈ áãÓÊŞáíä ÌÏÏ İí ßá ÕİÍÉ äÊÇÆÌ (Slot Reservation).
+
+ÖãÇäÇÊ ãäÚ ÇáÊáÇÚÈ (Anti-Fraud Guards):
+
+ÂáíÉ ÇáÍãÇíÉ	ÇáÊİÇÕíá
+Rate Limiting ááÊŞííãÇÊ	ÍÏ ÃŞÕì áÊŞííã æÇÍÏ áßá ÒæÌ ãÓÊŞá/Úãíá áßá ÚŞÏ — ÊÌÇåá ÇáÊŞííãÇÊ ÇáÅÖÇİíÉ.
+IP/Device Clustering	ÑÕÏ ÇáÊŞííãÇÊ ãä äİÓ ÇáÔÈßÉ Ãæ ÇáÌåÇÒ ÎáÇá 24 ÓÇÚÉ — ÊÚáíŞ ÊáŞÇÆí ãÄŞÊ ÍÊì ãÑÇÌÚÉ ÇáÃÏãä.
+ÍãÇíÉ Boost ãä ÇáÅİÑÇØ	áÇ íõÓãÍ áÜ Boost æÇÍÏ ÈÇáÊÃËíÑ Úáì ÃßËÑ ãä 30% ãä ÇáÏÑÌÉ ÇáÅÌãÇáíÉ ÊÍÊ Ãí ÙÑİ.
+ÇßÊÔÇİ ÇáÊÑÊíÈ Çáæåãí (Rank Farming)	ÃäãÇØ ÛíÑ ØÈíÚíÉ ßÅÊãÇã ÚÏÏ ßÈíÑ ãä ÇáØáÈÇÊ ÇáÕÛíÑÉ ãä ÚãáÇÁ ãÊÔÇÈåíä ÊõÔÛöøá ÊäÈíåÇğ ááÃÏãä.
+Cooldown ÈÚÏ ÇáÅáÛÇÁ	ÅáÛÇÁ ÃßËÑ ãä 3 ØáÈÇÊ İí 30 íæãÇğ íİÑÖ Cooldown áãÏÉ 7 ÃíÇã íÊÌãÏ İíåÇ ÊÍÓíä ÇáÏÑÌÉ.
+
+23.4  ÇáãÊØáÈÇÊ ÛíÑ ÇáæÙíİíÉ (NFRs ááÈÍË)
+
+ÇáãÚíÇÑ	ÇáåÏİ	ãáÇÍÙÉ
+Òãä ÇÓÊÌÇÈÉ ÇáÈÍË	< 150ms (P95)	ãÈäí Úáì Elasticsearch Cached Index
+ÊÍÏíË ÏÑÌÉ ÇáÈÍË	< 5 ËæÇäí (Event-Driven)	ÚÈÑ Message Queue / Event Bus
+Daily Recalculation Job	íßÊãá İí < 10 ÏŞÇÆŞ áÜ 500K ÈÇÆÚ	Batch Processing ÈÜ Parallel Workers
+ŞÇÈáíÉ ÇáÊæÓÚ	íÏÚã 10 ãáíæä ÎÏãÉ ÈÏæä ÊÏåæÑ İí ÇáÃÏÇÁ	Elasticsearch Horizontal Sharding
+ÏŞÉ äÊÇÆÌ ÇáÈÍË ÇáäÕí	Precision > 85% ááßáãÇÊ ÇáÚÑÈíÉ æÇáÅäÌáíÒíÉ	Arabic Analyzer + Stemming İí Elasticsearch
+
+23.5  ÍŞæá ŞÇÚÏÉ ÇáÈíÇäÇÊ ÇáãØáæÈÉ
+
+ÇáÌÏæá	ÇáÍŞæá ÇáÌÏíÏÉ	ÇáÛÑÖ
+FreelancerProfiles	SearchScore FLOAT, LastScoreCalculatedAt DATETIME, NewcomerBoostActive BIT, NewcomerBoostExpiry DATETIME	ÊÎÒíä ÏÑÌÉ ÇáÊÑÊíÈ ÇáãÍÓæÈÉ
+GigServices	SearchScore FLOAT, LastScoreCalculatedAt DATETIME, IsBoosted BIT, BoostExpiresAt DATETIME	ÏÑÌÉ ÊÑÊíÈ ÇáÎÏãÉ
+SearchRankingWeights	Id, FactorKey, Weight DECIMAL(5,2), LastUpdatedBy, UpdatedAt	ÃæÒÇä ÚæÇãá ÇáÊÑÊíÈ ÇáŞÇÈáÉ ááÊåíÆÉ
+FreelancerProfileRankingLog / GigServiceRankingLog	FreelancerProfileId / GigServiceId (FK ÅÌÈÇÑí NOT NULL - ÌÏÇæá ãäİÕáÉ), OldScore, NewScore, TriggerType, FactorSnapshotJson, CalculatedAt	ÓÌá ÊÇÑíÎ ÊÛííÑÇÊ ÇáÏÑÌÇÊ ááãÑÇÌÚÉ
+FreelancerProfileFraudAlert / GigServiceFraudAlert	FreelancerProfileId / GigServiceId (FK ÅÌÈÇÑí NOT NULL - ÌÏÇæá ãäİÕáÉ), AlertType, AlertDescription, EvidenceJson, Status, ReviewedByUserId, ReviewNote, DetectedAt	ÊäÈíåÇÊ ãßÇİÍÉ ÇáÊáÇÚÈ ááÃÏãä
+
+23.6  ÇáãåÇã ÇáÎáİíÉ (Background Jobs)
+
+ÇÓã ÇáÜ Job	ÇáÌÏæá ÇáÒãäí	ÇáÊŞäíÉ	ÇáæÕİ
+DailySearchScoreRecalculator	íæãíÇğ ÇáÓÇÚÉ 3:00 AM	Hangfire Recurring Job	ÅÚÇÏÉ ÍÓÇÈ SearchScore áÌãíÚ ÇáÈÇÆÚíä ÇáäÔØíä ÈÔßá ÏİÚí (Batch)
+EventDrivenScoreUpdater	İæÑí ÚäÏ ÇáÍÏË	Message Queue (Redis Pub/Sub)	ÊÍÏíË ÏÑÌÉ ÈÇÆÚ ãÍÏÏ ÚäÏ ÅßãÇá ØáÈ¡ ÊáŞøí ÊŞííã¡ Ãæ ÊÛííÑ ãÓÊæì
+BoostExpiryProcessor	ßá ÓÇÚÉ	Hangfire Recurring Job	ÑÕÏ ÇäÊåÇÁ ÕáÇÍíÉ Boost æÊÍÏíË ÇáÏÑÌÇÊ ÇáãÊÃËÑÉ
+NewcomerBoostDecayJob	íæãíÇğ	Hangfire Recurring Job	ÊäÇŞÕ ŞíãÉ NewcomerBoost ÎØíÇğ ÍÊì ÇäÊåÇÆå İí Çáíæã ÇáÜ 30
+FraudPatternDetector	ßá 6 ÓÇÚÇÊ	Hangfire Recurring Job	ÊÍáíá ÃäãÇØ ÇáÊŞííãÇÊ æÇáØáÈÇÊ ÇáãÔÈæåÉ æÑİÚ ÊäÈíåÇÊ ááÃÏãä
+SearchIndexSynchronizer	ÈÚÏ ßá Score Update	Elasticsearch Bulk API	ãÒÇãäÉ ÏÑÌÇÊ ÇáÜ SearchScore ÇáãÍÏóøËÉ ãÚ İåÑÓ Elasticsearch
+
+23.7  Admin API Endpoints ááÈÍË æÇáÊÑÊíÈ
+
+Method	Endpoint	ÇáæÕİ
+GET	/api/admin/search/weights	ÚÑÖ ÇáÃæÒÇä ÇáÍÇáíÉ áÚæÇãá ÇáÊÑÊíÈ
+PUT	/api/admin/search/weights	ÊÍÏíË ÃæÒÇä ÚæÇãá ÇáÊÑÊíÈ (íÊÍŞŞ ãä ÇáãÌãæÚ = 100%)
+POST	/api/admin/search/simulate	ãÍÇßÇÉ ÊÃËíÑ ÃæÒÇä ÌÏíÏÉ Úáì ÇáÊÑÊíÈ ÇáÍÇáí ŞÈá ÇáÊØÈíŞ
+POST	/api/admin/search/recalculate	ÊÔÛíá íÏæí áÅÚÇÏÉ ÇáÍÓÇÈ ÇáÔÇãá
+GET	/api/admin/search/fraud-alerts	ÚÑÖ ÊäÈíåÇÊ ÇáÊáÇÚÈ ÇáãßÊÔİÉ ãÚ ÎíÇÑ ÇáãÑÇÌÚÉ
+GET	/api/admin/search/score-distribution	ÑÓã ÈíÇäí áÊæÒíÚ ÏÑÌÇÊ ÇáÈÇÆÚíä ááãÑÇÌÚÉ ÇáÅÏÇÑíÉ
+PUT	/api/admin/search/fraud-alerts/{id}/review	ÅÛáÇŞ Ãæ ÊÕÚíÏ ÊäÈíå ÇÍÊíÇá ãÚ ŞÑÇÑ ÇáÃÏãä

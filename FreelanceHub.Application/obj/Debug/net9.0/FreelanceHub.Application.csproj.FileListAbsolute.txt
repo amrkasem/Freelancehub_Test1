@@ -1,0 +1,4 @@
+D:\Net_ITI\55\Tawaklna Ala Allah6\FreelanceHub\FreelanceHub.Application\obj\Debug\net9.0\FreelanceHub.Application.GeneratedMSBuildEditorConfig.editorconfig
+D:\Net_ITI\55\Tawaklna Ala Allah6\FreelanceHub\FreelanceHub.Application\obj\Debug\net9.0\FreelanceHub.Application.AssemblyInfoInputs.cache
+D:\Net_ITI\55\Tawaklna Ala Allah6\FreelanceHub\FreelanceHub.Application\obj\Debug\net9.0\FreelanceHub.Application.AssemblyInfo.cs
+D:\Net_ITI\55\Tawaklna Ala Allah6\FreelanceHub\FreelanceHub.Application\obj\Debug\net9.0\FreelanceHub.Application.csproj.CoreCompileInputs.cache

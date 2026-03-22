@@ -1,0 +1,7 @@
+D:\Net_ITI\55\Tawaklna Ala Allah6\FreelanceHub\FreelanceHub.API\obj\Debug\net9.0\FreelanceHub.API.csproj.AssemblyReference.cache
+D:\Net_ITI\55\Tawaklna Ala Allah6\FreelanceHub\FreelanceHub.API\obj\Debug\net9.0\rpswa.dswa.cache.json
+D:\Net_ITI\55\Tawaklna Ala Allah6\FreelanceHub\FreelanceHub.API\obj\Debug\net9.0\FreelanceHub.API.GeneratedMSBuildEditorConfig.editorconfig
+D:\Net_ITI\55\Tawaklna Ala Allah6\FreelanceHub\FreelanceHub.API\obj\Debug\net9.0\FreelanceHub.API.AssemblyInfoInputs.cache
+D:\Net_ITI\55\Tawaklna Ala Allah6\FreelanceHub\FreelanceHub.API\obj\Debug\net9.0\FreelanceHub.API.AssemblyInfo.cs
+D:\Net_ITI\55\Tawaklna Ala Allah6\FreelanceHub\FreelanceHub.API\obj\Debug\net9.0\FreelanceHub.API.csproj.CoreCompileInputs.cache
+D:\Net_ITI\55\Tawaklna Ala Allah6\FreelanceHub\FreelanceHub.API\obj\Debug\net9.0\FreelanceHub.API.MvcApplicationPartsAssemblyInfo.cache

@@ -1,0 +1,12 @@
+D:\Net_ITI\55\Tawaklna Ala Allah6\FreelanceHub\FreelanceHub.Domain\obj\Debug\net9.0\FreelanceHub.Domain.GeneratedMSBuildEditorConfig.editorconfig
+D:\Net_ITI\55\Tawaklna Ala Allah6\FreelanceHub\FreelanceHub.Domain\obj\Debug\net9.0\FreelanceHub.Domain.AssemblyInfoInputs.cache
+D:\Net_ITI\55\Tawaklna Ala Allah6\FreelanceHub\FreelanceHub.Domain\obj\Debug\net9.0\FreelanceHub.Domain.AssemblyInfo.cs
+D:\Net_ITI\55\Tawaklna Ala Allah6\FreelanceHub\FreelanceHub.Domain\obj\Debug\net9.0\FreelanceHub.Domain.csproj.CoreCompileInputs.cache
+D:\Net_ITI\55\Tawaklna Ala Allah6\FreelanceHub\FreelanceHub.Domain\bin\Debug\net9.0\FreelanceHub.Domain.deps.json
+D:\Net_ITI\55\Tawaklna Ala Allah6\FreelanceHub\FreelanceHub.Domain\bin\Debug\net9.0\FreelanceHub.Domain.dll
+D:\Net_ITI\55\Tawaklna Ala Allah6\FreelanceHub\FreelanceHub.Domain\bin\Debug\net9.0\FreelanceHub.Domain.pdb
+D:\Net_ITI\55\Tawaklna Ala Allah6\FreelanceHub\FreelanceHub.Domain\obj\Debug\net9.0\FreelanceHub.Domain.csproj.AssemblyReference.cache
+D:\Net_ITI\55\Tawaklna Ala Allah6\FreelanceHub\FreelanceHub.Domain\obj\Debug\net9.0\FreelanceHub.Domain.dll
+D:\Net_ITI\55\Tawaklna Ala Allah6\FreelanceHub\FreelanceHub.Domain\obj\Debug\net9.0\refint\FreelanceHub.Domain.dll
+D:\Net_ITI\55\Tawaklna Ala Allah6\FreelanceHub\FreelanceHub.Domain\obj\Debug\net9.0\FreelanceHub.Domain.pdb
+D:\Net_ITI\55\Tawaklna Ala Allah6\FreelanceHub\FreelanceHub.Domain\obj\Debug\net9.0\ref\FreelanceHub.Domain.dll

@@ -1,0 +1,6 @@
+@FreelanceHub.API_HostAddress = http://localhost:5224
+
+GET {{FreelanceHub.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
