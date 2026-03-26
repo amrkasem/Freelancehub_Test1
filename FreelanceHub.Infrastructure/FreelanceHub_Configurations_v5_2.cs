@@ -759,7 +759,7 @@ namespace FreelanceHub.Infrastructure.Persistence.Configurations
             // ─── FKs ─────────────────────────────────────────
             builder.HasOne(o => o.GigService)
                    .WithMany(gs => gs.Orders)
-                   .HasForeignKey(o => o.GigServiceId)
+                   .HasForeignKey(o => o.GigId)
                    .IsRequired()
                    .OnDelete(DeleteBehavior.Restrict);
 
@@ -777,7 +777,7 @@ namespace FreelanceHub.Infrastructure.Persistence.Configurations
 
             builder.HasOne(o => o.Package)
                    .WithMany(gp => gp.Orders)
-                   .HasForeignKey(o => o.GigPackageId)
+                   .HasForeignKey(o => o.PackageId)
                    .IsRequired()
                    .OnDelete(DeleteBehavior.Restrict);
 
@@ -813,13 +813,13 @@ namespace FreelanceHub.Infrastructure.Persistence.Configurations
                    .IsRequired()
                    .OnDelete(DeleteBehavior.Restrict);
 
-            builder.HasOne(oa => oa.GigAddon)
+            builder.HasOne(oa => oa.Addon)
                    .WithMany(ga => ga.OrderAddons)
-                   .HasForeignKey(oa => oa.GigAddonId)
+                   .HasForeignKey(oa => oa.AddonId)
                    .IsRequired()
                    .OnDelete(DeleteBehavior.Restrict);
 
-            builder.Property(oa => oa.PriceAtOrder)
+            builder.Property(oa => oa.Price)
                    .IsRequired()
                    .HasColumnType("decimal(10,2)");
         }
@@ -868,7 +868,7 @@ namespace FreelanceHub.Infrastructure.Persistence.Configurations
                    .IsRequired()
                    .OnDelete(DeleteBehavior.Restrict);
 
-            builder.Property(od => od.Note).HasMaxLength(2000);
+            builder.Property(od => od.Message).HasMaxLength(2000);
         }
     }
 
@@ -888,7 +888,7 @@ namespace FreelanceHub.Infrastructure.Persistence.Configurations
                    .IsRequired()
                    .OnDelete(DeleteBehavior.Restrict);
 
-            builder.Property(md => md.Note).HasMaxLength(2000);
+            builder.Property(md => md.Message).HasMaxLength(2000);
         }
     }
 
@@ -1029,11 +1029,7 @@ namespace FreelanceHub.Infrastructure.Persistence.Configurations
     {
         public void Configure(EntityTypeBuilder<ConnectTransaction> builder)
         {
-            builder.HasOne(ct => ct.ConnectBalance)
-                   .WithMany(cb => cb.Transactions)
-                   .HasForeignKey(ct => ct.ConnectBalanceId)
-                   .IsRequired()
-                   .OnDelete(DeleteBehavior.Restrict);
+            
 
             // nullable — بعض العمليات مش مرتبطة بـ Purchase (مثل MonthlyReset)
             builder.HasOne(ct => ct.ConnectPurchase)
@@ -1042,16 +1038,24 @@ namespace FreelanceHub.Infrastructure.Persistence.Configurations
                    .IsRequired(false)
                    .OnDelete(DeleteBehavior.SetNull);
 
-            builder.Property(ct => ct.TransactionType)
-                   .HasConversion<string>()
-                   .HasMaxLength(20);
+            
 
             builder.Property(ct => ct.ReferenceType)
                    .HasConversion<string>()
                    .HasMaxLength(20);
 
-            builder.HasIndex(ct => new { ct.ConnectBalanceId, ct.CreatedAt })
-                   .HasDatabaseName("IX_ConnectTransaction_BalanceDate");
+            //-------------cluade add
+            builder.HasOne(ct => ct.User)
+                   .WithMany()
+                   .HasForeignKey(ct => ct.UserId)
+                   .IsRequired()
+                   .OnDelete(DeleteBehavior.Restrict);
+
+            builder.Property(ct => ct.Type)
+                   .HasConversion<string>()
+                   .HasMaxLength(20);
+
+
         }
     }
 
@@ -1068,7 +1072,7 @@ namespace FreelanceHub.Infrastructure.Persistence.Configurations
 
             builder.Property(cp => cp.UserId).IsRequired().HasMaxLength(450);
 
-            builder.Property(cp => cp.AmountPaidUsd)
+            builder.Property(cp => cp.AmountPaid)
                    .IsRequired()
                    .HasColumnType("decimal(10,2)");
 
@@ -1376,12 +1380,12 @@ namespace FreelanceHub.Infrastructure.Persistence.Configurations
 
             builder.Property(ns => ns.UserId).IsRequired().HasMaxLength(450);
 
-            builder.Property(ns => ns.Channel)
+            builder.Property(ns => ns.EventType)
                    .HasConversion<string>()
                    .HasMaxLength(20);
 
             // User له setting واحد لكل channel
-            builder.HasIndex(ns => new { ns.UserId, ns.Channel })
+            builder.HasIndex(ns => new { ns.UserId, ns.EventType })
                    .IsUnique()
                    .HasDatabaseName("UX_NotificationSetting_UserChannel");
         }
@@ -1580,9 +1584,8 @@ namespace FreelanceHub.Infrastructure.Persistence.Configurations
                    .OnDelete(DeleteBehavior.Restrict);
 
             builder.Property(ce => ce.FileUrl).IsRequired().HasMaxLength(500);
-            builder.Property(ce => ce.FileName).IsRequired().HasMaxLength(255);
-            builder.Property(ce => ce.FileType).IsRequired().HasMaxLength(100);
-            builder.Property(ce => ce.Description).HasMaxLength(500);
+            builder.Property(ce => ce.FileUrl).IsRequired().HasMaxLength(255);
+            builder.Property(ce => ce.Description).IsRequired().HasMaxLength(500);
         }
     }
 
@@ -1598,8 +1601,6 @@ namespace FreelanceHub.Infrastructure.Persistence.Configurations
                    .OnDelete(DeleteBehavior.Restrict);
 
             builder.Property(oe => oe.FileUrl).IsRequired().HasMaxLength(500);
-            builder.Property(oe => oe.FileName).IsRequired().HasMaxLength(255);
-            builder.Property(oe => oe.FileType).IsRequired().HasMaxLength(100);
             builder.Property(oe => oe.Description).HasMaxLength(500);
         }
     }
@@ -1616,8 +1617,6 @@ namespace FreelanceHub.Infrastructure.Persistence.Configurations
                    .OnDelete(DeleteBehavior.Restrict);
 
             builder.Property(me => me.FileUrl).IsRequired().HasMaxLength(500);
-            builder.Property(me => me.FileName).IsRequired().HasMaxLength(255);
-            builder.Property(me => me.FileType).IsRequired().HasMaxLength(100);
             builder.Property(me => me.Description).HasMaxLength(500);
         }
     }
@@ -1632,20 +1631,20 @@ namespace FreelanceHub.Infrastructure.Persistence.Configurations
         public void Configure(EntityTypeBuilder<Report> builder)
         {
             // ⚠️ string FK intentional — polymorphic الاستثناء الوحيد المبرر
-            builder.HasOne(r => r.ReportedByUser)
+            builder.HasOne(r => r.ReviewerUser)
                    .WithMany()
-                   .HasForeignKey(r => r.ReportedByUserId)
+                   .HasForeignKey(r => r.ReviewerUserId)
                    .IsRequired()
                    .OnDelete(DeleteBehavior.Restrict);
 
-            builder.HasOne(r => r.ReviewedByUser)
+            builder.HasOne(r => r.ReviewerUser)
                    .WithMany()
-                   .HasForeignKey(r => r.ReviewedByUserId)
+                   .HasForeignKey(r => r.ReviewerUserId)
                    .IsRequired(false)
                    .OnDelete(DeleteBehavior.SetNull);
 
-            builder.Property(r => r.ReportedByUserId).IsRequired().HasMaxLength(450);
-            builder.Property(r => r.ReviewedByUserId).HasMaxLength(450);
+            builder.Property(r => r.ReporterProfileId).IsRequired().HasMaxLength(450);
+            builder.Property(r => r.ReviewerUserId).HasMaxLength(450);
 
             builder.Property(r => r.EntityType)
                    .HasConversion<string>()
@@ -1673,7 +1672,7 @@ namespace FreelanceHub.Infrastructure.Persistence.Configurations
         public void Configure(EntityTypeBuilder<SearchRankingWeight> builder)
         {
             // ⚠️ string FK intentional — nullable Admin
-            builder.HasOne(srw => srw.LastUpdatedByUser)
+            builder.HasOne(srw => srw.LastUpdatedBy)
                    .WithMany()
                    .HasForeignKey(srw => srw.LastUpdatedByUserId)
                    .IsRequired(false)
@@ -1750,7 +1749,7 @@ namespace FreelanceHub.Infrastructure.Persistence.Configurations
                    .OnDelete(DeleteBehavior.Restrict);
 
             // ⚠️ string FK intentional — nullable Admin
-            builder.HasOne(fa => fa.ReviewedByUser)
+            builder.HasOne(fa => fa.ReviewedBy) 
                    .WithMany()
                    .HasForeignKey(fa => fa.ReviewedByUserId)
                    .IsRequired(false)
@@ -1766,7 +1765,7 @@ namespace FreelanceHub.Infrastructure.Persistence.Configurations
                    .HasConversion<string>()
                    .HasMaxLength(20);
 
-            builder.Property(fa => fa.Description).HasMaxLength(1000);
+            builder.Property(fa => fa.AlertDescription).HasMaxLength(1000);
         }
     }
 
@@ -1781,7 +1780,7 @@ namespace FreelanceHub.Infrastructure.Persistence.Configurations
                    .OnDelete(DeleteBehavior.Restrict);
 
             // ⚠️ string FK intentional — nullable Admin
-            builder.HasOne(fa => fa.ReviewedByUser)
+            builder.HasOne(fa => fa.ReviewedBy)
                    .WithMany()
                    .HasForeignKey(fa => fa.ReviewedByUserId)
                    .IsRequired(false)
@@ -1797,7 +1796,7 @@ namespace FreelanceHub.Infrastructure.Persistence.Configurations
                    .HasConversion<string>()
                    .HasMaxLength(20);
 
-            builder.Property(fa => fa.Description).HasMaxLength(1000);
+            builder.Property(fa => fa.AlertDescription).HasMaxLength(1000);
         }
     }
 
@@ -1819,10 +1818,10 @@ namespace FreelanceHub.Infrastructure.Persistence.Configurations
 
             builder.Property(c => c.Name).IsRequired().HasMaxLength(100);
             builder.Property(c => c.NameAr).IsRequired().HasMaxLength(100);
-            builder.Property(c => c.Slug).IsRequired().HasMaxLength(100);
+            builder.Property(c => c.Name).IsRequired().HasMaxLength(100);
             builder.Property(c => c.IconUrl).HasMaxLength(500);
 
-            builder.HasIndex(c => c.Slug)
+            builder.HasIndex(c => c.Name)
                    .IsUnique()
                    .HasDatabaseName("UX_Category_Slug");
         }
@@ -1868,7 +1867,7 @@ namespace FreelanceHub.Infrastructure.Persistence.Configurations
                    .HasConversion<string>()
                    .HasMaxLength(20);
 
-            builder.Property(iv => iv.DocumentUrl).IsRequired().HasMaxLength(500);
+            builder.Property(iv => iv.IdDocumentUrl).IsRequired().HasMaxLength(500);
             builder.Property(iv => iv.RejectionReason).HasMaxLength(500);
 
             builder.HasIndex(iv => new { iv.UserId, iv.Status })
@@ -1881,13 +1880,13 @@ namespace FreelanceHub.Infrastructure.Persistence.Configurations
         public void Configure(EntityTypeBuilder<ContentReviewQueue> builder)
         {
             // ⚠️ string FK intentional
-            builder.HasOne(crq => crq.SubmittedByUser)
+            builder.HasOne(crq => crq.SubmittedBy)
                    .WithMany()
                    .HasForeignKey(crq => crq.SubmittedByUserId)
                    .IsRequired()
                    .OnDelete(DeleteBehavior.Restrict);
 
-            builder.HasOne(crq => crq.AssignedToUser)
+            builder.HasOne(crq => crq.AssignedTo)
                    .WithMany()
                    .HasForeignKey(crq => crq.AssignedToUserId)
                    .IsRequired(false)
@@ -1897,7 +1896,7 @@ namespace FreelanceHub.Infrastructure.Persistence.Configurations
             builder.Property(crq => crq.AssignedToUserId).HasMaxLength(450);
 
             builder.Property(crq => crq.EntityType)
-                   .HasConversion<string>()
+                   .HasConversion<string>() 
                    .HasMaxLength(20);
 
             builder.Property(crq => crq.Status)
@@ -1951,7 +1950,7 @@ namespace FreelanceHub.Infrastructure.Persistence.Configurations
         public void Configure(EntityTypeBuilder<SystemConnectSetting> builder)
         {
             // ⚠️ string FK intentional — nullable Admin
-            builder.HasOne(scs => scs.LastUpdatedByUser)
+            builder.HasOne(scs => scs.LastUpdatedBy)
                    .WithMany()
                    .HasForeignKey(scs => scs.LastUpdatedByUserId)
                    .IsRequired(false)
@@ -1973,7 +1972,7 @@ namespace FreelanceHub.Infrastructure.Persistence.Configurations
         public void Configure(EntityTypeBuilder<PlatformSetting> builder)
         {
             // ⚠️ string FK intentional — nullable Admin
-            builder.HasOne(ps => ps.UpdatedByUser)
+            builder.HasOne(ps => ps.UpdatedBy)
                    .WithMany()
                    .HasForeignKey(ps => ps.UpdatedByUserId)
                    .IsRequired(false)
@@ -2010,7 +2009,8 @@ namespace FreelanceHub.Infrastructure.Persistence.Configurations
             builder.Property(al => al.AdminUserId).IsRequired().HasMaxLength(450);
             builder.Property(al => al.Action).IsRequired().HasMaxLength(200);
             builder.Property(al => al.EntityType).IsRequired().HasMaxLength(100);
-            builder.Property(al => al.Description).HasMaxLength(2000);
+            builder.Property(al => al.OldValues).HasMaxLength(2000);
+            builder.Property(al => al.NewValues).HasMaxLength(2000);
             builder.Property(al => al.IpAddress).HasMaxLength(50);
 
             builder.HasIndex(al => new { al.AdminUserId, al.CreatedAt })

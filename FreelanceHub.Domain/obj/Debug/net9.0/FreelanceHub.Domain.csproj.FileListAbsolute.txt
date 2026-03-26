@@ -10,3 +10,4 @@ D:\Net_ITI\55\Tawaklna Ala Allah6\FreelanceHub\FreelanceHub.Domain\obj\Debug\net
 D:\Net_ITI\55\Tawaklna Ala Allah6\FreelanceHub\FreelanceHub.Domain\obj\Debug\net9.0\refint\FreelanceHub.Domain.dll
 D:\Net_ITI\55\Tawaklna Ala Allah6\FreelanceHub\FreelanceHub.Domain\obj\Debug\net9.0\FreelanceHub.Domain.pdb
 D:\Net_ITI\55\Tawaklna Ala Allah6\FreelanceHub\FreelanceHub.Domain\obj\Debug\net9.0\ref\FreelanceHub.Domain.dll
+D:\Net_ITI\55\Tawaklna Ala Allah6\FreelanceHub\FreelanceHub.Domain\obj\Debug\net9.0\FreelanceHub.Domain.sourcelink.json
